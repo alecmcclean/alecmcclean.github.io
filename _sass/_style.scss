@@ -1,203 +1,257 @@
 @import "vars";
 
-/*
- * Base
- */
+// ─── Reset ────────────────────────────────────────────────────────────────────
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+// ─── Base ─────────────────────────────────────────────────────────────────────
 
 html {
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    scroll-behavior: smooth;
+  font-size: $size-base;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-    margin: 0;
-    font-family: $font_family;
-    font-size: $body_font_size;
-    line-height: $line-height;
-    height: 100%;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    background-color: $bg_lightmode;
-    color: $base_lightmode;
+  margin: 0;
+  font-family: $font-body;
+  line-height: $lh-base;
+  background: $c-bg;
+  color: $c-text;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+// ─── Links ────────────────────────────────────────────────────────────────────
+
 a {
-    color: $accent_lightmode;
-    text-decoration: none;
-    transition: opacity 0.15s ease;
+  color: $c-link;
+  text-decoration: none;
+  transition: opacity 0.14s ease;
 }
 
 a:hover {
-    opacity: 0.68;
-    text-decoration: none;
+  opacity: 0.65;
+}
+
+// ─── Headings ─────────────────────────────────────────────────────────────────
+
+h1, h2, h3, h4 {
+  font-family: $font-heading;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 0.4rem;
 }
 
 h2 {
-    font-family: $heading_font_family;
-    font-size: 1.25rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin: $section-spacing 0 0.5rem 0;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  margin-top: $sp-section;
 }
 
 h3 {
-    font-family: $heading_font_family;
-    font-size: 1.05rem;
-    font-weight: 600;
-    margin: 1.25rem 0 0.35rem 0;
+  font-size: 1rem;
+  margin-top: 1.5rem;
+}
+
+// ─── Body copy ────────────────────────────────────────────────────────────────
+
+p {
+  margin: 0 0 1.05rem;
 }
 
 hr {
-    border: 0;
-    height: 1px;
-    background-color: $border_lightmode;
-    margin: $section-spacing 0;
+  border: 0;
+  height: 1px;
+  background: $c-border;
+  margin: $sp-section 0;
 }
 
-/*
- * Dark mode
- */
+// ─── Lists ────────────────────────────────────────────────────────────────────
+
+ul, ol {
+  margin: 0.5rem 0 1rem;
+  padding-left: 1.25rem;
+}
+
+// Generous spacing for paper list items (multi-line with <br>)
+.site-main ul > li {
+  margin: 0 0 1rem;
+  line-height: $lh-base;
+}
+
+.site-main ul > li:last-child {
+  margin-bottom: 0;
+}
+
+// Connect / Teaching / Service — tighter spacing for short single-line items
+// (relies on natural flow; the generous default above is intentional for papers)
+
+// ─── Blockquote ───────────────────────────────────────────────────────────────
+
+blockquote {
+  border-left: 3px solid $c-border;
+  margin: 1.25rem 0;
+  padding: 0.2rem 1rem;
+  font-style: italic;
+  color: $c-muted;
+}
+
+// ─── Tables ───────────────────────────────────────────────────────────────────
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  font-size: 0.92rem;
+}
+
+th, td {
+  border: 1px solid $c-border;
+  padding: 0.45rem 0.8rem;
+  text-align: left;
+}
+
+tr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.025);
+}
+
+// ─── Dark mode ────────────────────────────────────────────────────────────────
 
 @media (prefers-color-scheme: dark) {
-    body {
-        background-color: $bg_darkmode;
-        color: $base_darkmode;
-    }
-    a {
-        color: $accent_darkmode;
-    }
-    hr {
-        background-color: $border_darkmode;
-    }
-    .site-nav {
-        background-color: $nav_bg_darkmode;
-        border-bottom: 1px solid $border_darkmode;
-    }
+  body {
+    background: $c-bg-dk;
+    color: $c-text-dk;
+  }
+
+  a {
+    color: $c-link-dk;
+  }
+
+  hr {
+    background: $c-border-dk;
+  }
+
+  blockquote {
+    border-color: $c-border-dk;
+    color: rgba($c-text-dk, 0.65);
+  }
+
+  th, td {
+    border-color: $c-border-dk;
+  }
+
+  tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .site-header {
+    background: $c-nav-bg-dk;
+    border-bottom-color: $c-nav-border-dk;
+  }
 }
 
-/*
- * Navigation
- */
+// ─── Site header ──────────────────────────────────────────────────────────────
 
-.site-nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background-color: $nav_bg_lightmode;
-    border-bottom: 1px solid $border_lightmode;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: $c-nav-bg;
+  border-bottom: 1px solid $c-nav-border;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-.nav-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.95rem 0;
+.site-header .page-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
 }
 
-#author-name {
-    font-family: $heading_font_family;
-    font-size: $header_font_size;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    display: inline-block;
+.site-name {
+  font-family: $font-heading;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: inherit;
 }
 
-.navbar-ul {
-    display: inline-flex;
-    align-items: center;
-    gap: 1.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+.site-name:hover {
+  opacity: 0.72;
 }
 
-.nav-list {
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
+.site-nav ul {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.nav-list a {
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
+.site-nav a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
-.alignable {
-    display: inline-block;
+// ─── Page layout ──────────────────────────────────────────────────────────────
+
+.page-wrap {
+  max-width: $width-content;
+  margin: 0 auto;
+  padding-left: $width-pad;
+  padding-right: $width-pad;
 }
 
-.pull-left {
-    @extend .alignable;
-    float: left;
+.site-main {
+  padding-top: $sp-content-top;
+  padding-bottom: $sp-content-btm;
 }
 
-.pull-right {
-    @extend .alignable;
-    float: right;
+// ─── Profile picture ──────────────────────────────────────────────────────────
+
+.profile-picture {
+  float: right;
+  width: $img-size;
+  height: $img-size;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0.25rem 0 1.5rem 2rem;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
 }
 
-/*
- * Layout
- */
-
-.container {
-    max-width: $max-width;
-    margin: 0 auto;
-    padding: 0 1.25rem;
+.profile-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.content {
-    padding-top: 2.5rem;
-    padding-bottom: 4rem;
+// ─── Responsive ───────────────────────────────────────────────────────────────
+
+@media (max-width: 640px) {
+  .profile-picture {
+    width: 110px;
+    height: 110px;
+    margin: 0.1rem 0 1rem 1.25rem;
+  }
 }
 
-.wrapper {
-    min-height: 100%;
+@media (max-width: 480px) {
+  .site-header .page-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .site-nav ul {
+    gap: 1rem;
+  }
 }
-
-/* Institute Image */
-
-#ins-logo {
-    margin: auto;
-    display: block;
-    max-height: 100px;
-    text-align: center;
-}
-
-/*
- * Mobile
- */
-
-@media (max-width: 800px) {
-    .container {
-        max-width: $med-width;
-        transition: 0.3s ease all;
-    }
-}
-
-@media (max-width: 650px) {
-    .container {
-        max-width: 90%;
-    }
-}
-
-@media (max-width: 500px) {
-    .nav-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.35rem;
-        padding: 0.75rem 0;
-    }
-    .navbar-ul {
-        gap: 1rem;
-    }
-}
-
-@import "typography";
-@import "tables";

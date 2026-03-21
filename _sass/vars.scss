@@ -1,36 +1,35 @@
-/*
- * Customization Variables
- */
+// ─── Typography ───────────────────────────────────────────────────────────────
+$font-body:    "Inter", system-ui, -apple-system, Helvetica, sans-serif;
+$font-heading: "Lora", Georgia, "Times New Roman", serif;
 
-// Typography
-$font_family: "Inter", "Helvetica Neue", Helvetica, sans-serif;
-$heading_font_family: "Lora", Georgia, "Times New Roman", serif;
-$header_font_size: 30px;
-$body_font_size: 17px;
-$line-height: 1.78;
-$section-spacing: 2.2rem;
+$size-base: 16.5px;
+$lh-base:   1.82;
 
-// Light mode (default)
-$accent_lightmode: #4169A8;
-$base_lightmode: #252422;
-$bg_lightmode: #FAF9F7;
-$border_lightmode: rgba(0, 0, 0, 0.08);
-$nav_bg_lightmode: rgba(250, 249, 247, 0.93);
+// ─── Spacing ──────────────────────────────────────────────────────────────────
+$sp-section:      2.6rem;
+$sp-content-top:  3rem;
+$sp-content-btm:  5rem;
 
-// Dark mode
-$accent_darkmode: #88AEDE;
-$base_darkmode: #DDD9D0;
-$bg_darkmode: #1A1D24;
-$border_darkmode: rgba(255, 255, 255, 0.08);
-$nav_bg_darkmode: rgba(26, 29, 36, 0.93);
+// ─── Layout ───────────────────────────────────────────────────────────────────
+$width-content: 680px;
+$width-pad:     1.5rem;
 
-// Profile image
-$image-size: 150px;
+// ─── Profile image ────────────────────────────────────────────────────────────
+$img-size: 150px;
 
-/*
- * Layout Variables — don't touch
- */
+// ─── Light mode (default) ─────────────────────────────────────────────────────
+$c-bg:         #FAFAF8;
+$c-text:       #1C1A17;
+$c-link:       #2D5FA3;
+$c-muted:      #6B7280;
+$c-border:     rgba(0, 0, 0, 0.09);
+$c-nav-bg:     rgba(250, 250, 248, 0.93);
+$c-nav-border: rgba(0, 0, 0, 0.07);
 
-$max-width: 750px;
-$med-width: 620px;
-$small-width: 480px;
+// ─── Dark mode ────────────────────────────────────────────────────────────────
+$c-bg-dk:         #17191f;
+$c-text-dk:       #E4DED4;
+$c-link-dk:       #7AABD4;
+$c-border-dk:     rgba(255, 255, 255, 0.09);
+$c-nav-bg-dk:     rgba(23, 25, 31, 0.93);
+$c-nav-border-dk: rgba(255, 255, 255, 0.07);
