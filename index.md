@@ -2,6 +2,10 @@
 layout: default
 ---
 
+<div class="profile-picture">
+  <img src="{{ site.baseurl }}/files/am_pp.png" alt="Alec McClean" />
+</div>
+
 I am a Research Scientist at [Ataraxis AI](https://www.ataraxis.ai/), where I build cutting-edge AI models for cancer prognosis and treatment selection.
 
 Before joining Ataraxis AI, I was a Postdoctoral Fellow in the [Division of Biostatistics](https://med.nyu.edu/departments-institutes/population-health/divisions-sections-centers/biostatistics/) at NYU Grossman School of Medicine, where I worked with [Iván Díaz](https://www.idiaz.xyz/) and [Wenbo Wu](https://www.wenbowu.me/) on theory and methods at the intersection of statistics, machine learning, and causal inference, with applications in healthcare. I also collaborated with the [Tech & Society Lab](https://www.anxiousgeneration.com/research) to assess the causal effects of social media use on mental health. I received my PhD in [Statistics from Carnegie Mellon University](http://stat.cmu.edu/), where I was advised by [Zach Branson](https://sites.google.com/site/zjbranson/?pli=1) and [Edward Kennedy](https://www.ehkennedy.com/), and worked closely with [Siva Balakrishnan](https://www.stat.cmu.edu/~siva/) and [Larry Wasserman](https://www.stat.cmu.edu/~larry/).
