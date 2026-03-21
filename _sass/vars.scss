@@ -6,9 +6,7 @@ $size-base: 16.5px;
 $lh-base:   1.82;
 
 // ─── Spacing ──────────────────────────────────────────────────────────────────
-$sp-section:      2.6rem;
-$sp-content-top:  3rem;
-$sp-content-btm:  5rem;
+$sp-section: 2.6rem;
 
 // ─── Layout ───────────────────────────────────────────────────────────────────
 $width-content: 680px;
@@ -18,18 +16,20 @@ $width-pad:     1.5rem;
 $img-size: 150px;
 
 // ─── Light mode (default) ─────────────────────────────────────────────────────
-$c-bg:         #FAFAF8;
+$c-page-bg:    #EDECEA;              // warm grey chrome behind the card
+$c-card-bg:    #FFFFFF;              // white content card
 $c-text:       #1C1A17;
 $c-link:       #2D5FA3;
 $c-muted:      #6B7280;
 $c-border:     rgba(0, 0, 0, 0.09);
-$c-nav-bg:     rgba(250, 250, 248, 0.93);
+$c-nav-bg:     rgba(255, 255, 255, 0.93);
 $c-nav-border: rgba(0, 0, 0, 0.07);
 
 // ─── Dark mode ────────────────────────────────────────────────────────────────
-$c-bg-dk:         #17191f;
+$c-page-bg-dk:    #0F1217;           // dark page chrome
+$c-card-bg-dk:    #17191f;           // dark card (slightly lighter than chrome)
 $c-text-dk:       #E4DED4;
 $c-link-dk:       #7AABD4;
 $c-border-dk:     rgba(255, 255, 255, 0.09);
-$c-nav-bg-dk:     rgba(23, 25, 31, 0.93);
+$c-nav-bg-dk:     rgba(15, 18, 23, 0.93);
 $c-nav-border-dk: rgba(255, 255, 255, 0.07);
