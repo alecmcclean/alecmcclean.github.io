@@ -95,13 +95,13 @@ h1, h2, h3, h4 {
 }
 
 h2 {
-  font-size: 1.15rem;
+  font-size: 1.4rem;
   letter-spacing: -0.01em;
   margin-top: $sp-section;
 }
 
 h3 {
-  font-size: 1rem;
+  font-size: 1.15rem;
   margin-top: 1.5rem;
 }
 
@@ -123,13 +123,14 @@ hr {
 ul, ol {
   margin: 0.5rem 0 1rem;
   padding-left: 1.25rem;
+  line-height: 1.4;
 }
 
-// Generous spacing for multi-line paper entries (kramdown \\ → <br>)
+// Multi-line paper and teaching entries (kramdown \\ → <br>)
 // Exclude .news-list so its tighter spacing wins without specificity fights.
 .site-main ul:not(.news-list) > li {
-  margin: 0 0 1rem;
-  line-height: $lh-base;
+  margin: 0 0 0.6rem;
+  line-height: 1.5;
 }
 
 .site-main ul:not(.news-list) > li:last-child {
@@ -311,8 +312,8 @@ tr:nth-child(even) {
 
 .toc-list a {
   display: block;
-  font-size: 0.76rem;
-  line-height: 1.55;
+  font-size: 0.85rem;
+  line-height: 1.5;
   padding: 0.18rem 0;
   color: $c-muted;
   transition: color 0.15s ease;
