@@ -2,6 +2,12 @@
 # Fields: date (display string), text (markdown; links and *emphasis* supported).
 # The page shows the first 5 by default; older items are revealed by a toggle.
 
+- date: "Mar '26"
+  text: "Our paper on comparing causal parameters with many treatments was accepted at *Biometrika*!"
+
+- date: "Mar '26"
+  text: "Our paper on double cross-fit doubly robust estimators was accepted at *JRSSB*!"
+
 - date: "Jan '26"
   text: "Our paper on calibrated sensitivity models was accepted at *Biometrika* [link](https://academic.oup.com/biomet/advance-article-abstract/doi/10.1093/biomet/asag001/8442487?redirectedFrom=fulltext)"
 

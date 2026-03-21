@@ -24,48 +24,48 @@ My research develops nonparametric statistical methods that leverage machine lea
 ## Selected papers
 [Google Scholar](https://scholar.google.com/citations?user=lsB4VsUAAAAJ&hl=en) and [CV](files/Alec_McClean_CV.pdf) (current as of October 2025)
 
-- **Non-overlap average treatment effect bounds** \\
+- **Non-overlap average treatment effect bounds** <span class="badge badge-preprint">Preprint</span> \\
 	H. Susmann\*, ***A.McClean\****, and I. Díaz \\
 	[arxiv](https://arxiv.org/abs/2509.20206), [bluesky](https://bsky.app/profile/herbps10.bsky.social/post/3lzohq63sxs2e) \\
 	\* Equal contribution
 
-- **Propensity score weighting across counterfactual worlds: longitudinal effects under positivity violations** \\
+- **Propensity score weighting across counterfactual worlds: longitudinal effects under positivity violations** <span class="badge badge-preprint">Preprint</span> \\
 	***A. McClean*** and I. Díaz \\
 	[arxiv](https://arxiv.org/pdf/2507.10774), [bluesky](https://bsky.app/profile/alecmcclean.bsky.social/post/3lu4i4gnwrc2x)
 
-- **Longitudinal weighted and trimmed treatment effects with flip interventions** \\
+- **Longitudinal weighted and trimmed treatment effects with flip interventions** <span class="badge badge-under-review">Under Review</span> \\
 	***A. McClean***, A. Levis, N. Williams, and I. Díaz \\
 	R and R at *JASA*
 	[arxiv](https://arxiv.org/abs/2506.09188), [bluesky](https://bsky.app/profile/alecmcclean.bsky.social/post/3lrggenboy22o), [slides](files/acic-2025.pdf)
 
-- **Comparing causal parameters with many treatments and positivity violations** \\
+- **Comparing causal parameters with many treatments and positivity violations** <span class="badge badge-in-press">In Press</span> \\
 	***A. McClean***, Y. Li, S. Bae, M. A. McAdams-DeMarco, I. Díaz, and W. Wu \\
 	Minor revision at *Biometrika* \\
 	[arxiv](https://arxiv.org/abs/2410.13522), [bluesky](https://bsky.app/profile/alecmcclean.bsky.social/post/3ld7w5nsbjk2i), [slides](files/alec-mcclean-enar-presentation.pdf)
 
-- **Stochastic interventions, sensitivity analysis, and optimal transport** \\
+- **Stochastic interventions, sensitivity analysis, and optimal transport** <span class="badge badge-preprint">Preprint</span> \\
 	A. Levis, E. H. Kennedy, ***A. McClean***, S. Balakrishnan, and L. Wasserman \\
 	[arxiv](https://www.arxiv.org/abs/2411.14285) 
 
-- **Calibrated sensitivity models** \\
+- **Calibrated sensitivity models** <span class="badge badge-in-press">In Press</span> \\
 	***A. McClean***, Z. Branson, and E.H. Kennedy \\
 	*Biometrika*, 2026, [journal](https://academic.oup.com/biomet/advance-article-abstract/doi/10.1093/biomet/asag001/8442487?redirectedFrom=fulltext), [arxiv](https://arxiv.org/abs/2405.08738), [bluesky](https://bsky.app/profile/alecmcclean.bsky.social/post/3leefjb6ewc2v), [slides](files/CSM_slides_ACIC2024)
 
-- **Double Cross-fit Doubly Robust Estimators: Beyond Series Regression** \\
+- **Double Cross-fit Doubly Robust Estimators: Beyond Series Regression** <span class="badge badge-in-press">In Press</span> \\
 	***A. McClean***, S. Balakrishnan, E.H. Kennedy, and L. Wasserman \\
 	*Winner of Tom Ten Have award at ACIC 2023*, Minor revision at JRSSB \\
 	[arxiv](https://arxiv.org/abs/2403.15175), [bluesky](https://bsky.app/profile/alecmcclean.bsky.social/post/3leefihmly22v)
 
-- **Nonparametric Estimation of Conditional Incremental Effects** \\
+- **Nonparametric Estimation of Conditional Incremental Effects** <span class="badge badge-published">Published</span> \\
 	***A. McClean***, Z. Branson, and E. H. Kennedy \\
 	*Journal of Causal Inference*, 2024, [journal](https://www.degruyter.com/document/doi/10.1515/jci-2023-0024/html), [arxiv](https://arxiv.org/abs/2212.03578)
 
-- **Incremental causal effects: an introduction and review** \\
+- **Incremental causal effects: an introduction and review** <span class="badge badge-published">Published</span> \\
 	M. Bonvini\*, ***A. McClean\****, Z. Branson, and E. H. Kennedy \\
 	*Handbook of Matching and Weighting in Causal Inference*, 2023, [arxiv](https://arxiv.org/abs/2110.10532) \\
 	\* Equal contribution
 
-- **Incremental Propensity Score Effects for Criminology: An Application Assessing the Relationship Between Homelessness, Behavioral Health Problems, and Recidivism** \\
+- **Incremental Propensity Score Effects for Criminology: An Application Assessing the Relationship Between Homelessness, Behavioral Health Problems, and Recidivism** <span class="badge badge-published">Published</span> \\
 	L. Jacobs, ***A. McClean***, Z. Branson, E. H. Kennedy, and A. Fixler \\
 	*Journal of Quantitative Criminology*, 2023, [journal](https://link.springer.com/article/10.1007/s10940-024-09582-7), [arxiv](https://arxiv.org/abs/2305.14040)
 	
