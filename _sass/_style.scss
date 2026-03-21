@@ -1,5 +1,53 @@
 @import "vars";
 
+// ─── Dark / light theme mixins ─────────────────────────────────────────────────
+// Used by both the OS-preference media query and the manual data-theme override.
+
+@mixin dark-theme {
+  body                 { background: $c-page-bg-dk; color: $c-text-dk; }
+  a                    { color: $c-link-dk; }
+  hr                   { background: $c-border-dk; }
+  blockquote           { border-color: $c-border-dk; color: rgba($c-text-dk, 0.65); }
+  th, td               { border-color: $c-border-dk; }
+  tr:nth-child(even)   { background: rgba(255, 255, 255, 0.03); }
+  .site-header         { background: $c-nav-bg-dk; border-bottom-color: $c-nav-border-dk; }
+  .content-card        { background: $c-card-bg-dk; box-shadow: 0 1px 4px rgba(0,0,0,0.4), 0 6px 24px rgba(0,0,0,0.25); }
+  .toc-list a          { color: rgba($c-text-dk, 0.38); }
+  .toc-list a:hover,
+  .toc-list a.toc-active { color: rgba($c-text-dk, 0.82); }
+  .badge-published     { background: rgba( 34, 197,  94, 0.15); color: #86efac; }
+  .badge-in-press      { background: rgba( 59, 130, 246, 0.15); color: #93c5fd; }
+  .badge-under-review  { background: rgba(249, 115,  22, 0.15); color: #fdba74; }
+  .badge-preprint      { background: rgba(107, 114, 128, 0.15); color: #9ca3af; }
+  .news-toggle         { color: $c-link-dk; }
+}
+
+@mixin light-theme {
+  body                 { background: $c-page-bg; color: $c-text; }
+  a                    { color: $c-link; }
+  hr                   { background: $c-border; }
+  blockquote           { border-color: $c-border; color: $c-muted; }
+  th, td               { border-color: $c-border; }
+  tr:nth-child(even)   { background: rgba(0, 0, 0, 0.025); }
+  .site-header         { background: $c-nav-bg; border-bottom-color: $c-nav-border; }
+  .content-card        { background: $c-card-bg; box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 6px 24px rgba(0,0,0,0.05); }
+  .toc-list a          { color: $c-muted; }
+  .toc-list a:hover,
+  .toc-list a.toc-active { color: $c-text; }
+  .badge-published     { background: #dcfce7; color: #166534; }
+  .badge-in-press      { background: #dbeafe; color: #1e40af; }
+  .badge-under-review  { background: #ffedd5; color: #9a3412; }
+  .badge-preprint      { background: #f3f4f6; color: #4b5563; }
+  .news-toggle         { color: $c-link; }
+}
+
+// OS-level preference
+@media (prefers-color-scheme: dark) { @include dark-theme; }
+
+// Manual overrides (higher specificity via attribute selector)
+html[data-theme="dark"]  { @include dark-theme; }
+html[data-theme="light"] { @include light-theme; }
+
 // ─── Reset ────────────────────────────────────────────────────────────────────
 
 *, *::before, *::after {
@@ -117,55 +165,6 @@ tr:nth-child(even) {
   background: rgba(0, 0, 0, 0.025);
 }
 
-// ─── Dark mode ────────────────────────────────────────────────────────────────
-
-@media (prefers-color-scheme: dark) {
-  body {
-    background: $c-page-bg-dk;
-    color: $c-text-dk;
-  }
-
-  a {
-    color: $c-link-dk;
-  }
-
-  hr {
-    background: $c-border-dk;
-  }
-
-  blockquote {
-    border-color: $c-border-dk;
-    color: rgba($c-text-dk, 0.65);
-  }
-
-  th, td {
-    border-color: $c-border-dk;
-  }
-
-  tr:nth-child(even) {
-    background: rgba(255, 255, 255, 0.03);
-  }
-
-  .site-header {
-    background: $c-nav-bg-dk;
-    border-bottom-color: $c-nav-border-dk;
-  }
-
-  .content-card {
-    background: $c-card-bg-dk;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4), 0 6px 24px rgba(0, 0, 0, 0.25);
-  }
-
-  .toc-list a {
-    color: rgba($c-text-dk, 0.38);
-  }
-
-  .toc-list a:hover,
-  .toc-list a.toc-active {
-    color: rgba($c-text-dk, 0.82);
-  }
-}
-
 // ─── Site header ──────────────────────────────────────────────────────────────
 
 .site-header {
@@ -199,6 +198,12 @@ tr:nth-child(even) {
   opacity: 0.72;
 }
 
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
 .site-nav ul {
   display: flex;
   gap: 1.5rem;
@@ -211,6 +216,26 @@ tr:nth-child(even) {
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.01em;
+}
+
+// ─── Theme toggle ──────────────────────────────────────────────────────────────
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0.25rem;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.55;
+  transition: opacity 0.14s ease;
+  line-height: 1;
+}
+
+.theme-toggle:hover {
+  opacity: 1;
 }
 
 // ─── Page layout ──────────────────────────────────────────────────────────────
@@ -325,13 +350,6 @@ tr:nth-child(even) {
 .badge-under-review { background: #ffedd5; color: #9a3412; }
 .badge-preprint     { background: #f3f4f6; color: #4b5563; }
 
-@media (prefers-color-scheme: dark) {
-  .badge-published    { background: rgba(34,  197, 94,  0.15); color: #86efac; }
-  .badge-in-press     { background: rgba(59,  130, 246, 0.15); color: #93c5fd; }
-  .badge-under-review { background: rgba(249, 115, 22,  0.15); color: #fdba74; }
-  .badge-preprint     { background: rgba(107, 114, 128, 0.15); color: #9ca3af; }
-}
-
 // ─── News section ─────────────────────────────────────────────────────────────
 
 .news-list {
@@ -371,10 +389,17 @@ tr:nth-child(even) {
   opacity: 0.65;
 }
 
-@media (prefers-color-scheme: dark) {
-  .news-toggle {
-    color: $c-link-dk;
-  }
+// ─── Fade-in animations ───────────────────────────────────────────────────────
+
+.fade-in-ready {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.fade-in-ready.fade-in-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 // ─── Responsive ───────────────────────────────────────────────────────────────

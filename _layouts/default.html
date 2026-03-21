@@ -7,6 +7,9 @@
   <meta name="description" content="{{ page.description | default: site.description | default: '' }}">
   <meta name="author" content="{{ site.author | default: site.title }}">
 
+  <!-- FOUC prevention: apply stored theme before first paint -->
+  <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}());</script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -27,15 +30,16 @@
   <header class="site-header">
     <div class="page-wrap">
       <a class="site-name" href="{{ site.baseurl }}/">{{ site.title }}</a>
-      {% if site.nav %}
       <nav class="site-nav" aria-label="Main navigation">
+        {% if site.nav %}
         <ul>
           {% for item in site.nav %}
           <li><a href="{{ item.link }}"{% if item.name == "Resume" %} target="_blank" rel="noopener"{% endif %}>{{ item.name }}</a></li>
           {% endfor %}
         </ul>
+        {% endif %}
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode"></button>
       </nav>
-      {% endif %}
     </div>
   </header>
 
@@ -50,6 +54,7 @@
   </main>
 
   <script>
+  // ─── ToC ──────────────────────────────────────────────────────────────────
   (function () {
     var headings = Array.prototype.slice.call(document.querySelectorAll('.site-main h2'));
     var tocList  = document.getElementById('toc-list');
@@ -82,9 +87,10 @@
     activate();
   }());
 
-  // News "Show older" toggle
-  var newsToggle = document.querySelector('.news-toggle');
-  if (newsToggle) {
+  // ─── News "Show older" toggle ──────────────────────────────────────────────
+  (function () {
+    var newsToggle = document.querySelector('.news-toggle');
+    if (!newsToggle) return;
     newsToggle.addEventListener('click', function () {
       var expanded = newsToggle.getAttribute('aria-expanded') === 'true';
       var olderItems = Array.prototype.slice.call(document.querySelectorAll('.news-older'));
@@ -94,7 +100,63 @@
       newsToggle.textContent = expanded ? 'Show older' : 'Show less';
       newsToggle.setAttribute('aria-expanded', String(!expanded));
     });
-  }
+  }());
+
+  // ─── Dark mode toggle ─────────────────────────────────────────────────────
+  (function () {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+
+    var MOON = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    var SUN  = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+
+    function isDark() {
+      var t = document.documentElement.getAttribute('data-theme');
+      if (t === 'dark')  return true;
+      if (t === 'light') return false;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function sync() {
+      btn.innerHTML = isDark() ? SUN : MOON;
+      btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+
+    btn.addEventListener('click', function () {
+      var newTheme = isDark() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      sync();
+    });
+
+    sync();
+  }());
+
+  // ─── Fade-in animations ───────────────────────────────────────────────────
+  (function () {
+    if (!window.IntersectionObserver) return;
+    var targets = Array.prototype.slice.call(document.querySelectorAll('.site-main h2'));
+    if (!targets.length) return;
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    targets.forEach(function (el) {
+      // Skip elements already visible on load — no animation for above-the-fold content
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add('fade-in-ready', 'fade-in-visible');
+      } else {
+        el.classList.add('fade-in-ready');
+        observer.observe(el);
+      }
+    });
+  }());
   </script>
 
 </body>
