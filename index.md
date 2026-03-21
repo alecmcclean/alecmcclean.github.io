@@ -77,21 +77,14 @@ Contributor to [`npcausal`](https://github.com/ehkennedy/npcausal) package
 
 ---
 ## News
-(Jan '26) Our paper on calibrated sensitivity models was accepted at *Biometrika* [link](https://academic.oup.com/biomet/advance-article-abstract/doi/10.1093/biomet/asag001/8442487?redirectedFrom=fulltext)
 
-(Sept '25) Our new paper on non-overlap average treatment effect bounds is on [arxiv](https://arxiv.org/abs/2509.20206)
+{% assign news = site.data.news %}
+<ul class="news-list">
+{% for item in news %}<li{% if forloop.index > 5 %} class="news-older"{% endif %}><span class="news-date">({{ item.date }})</span> {{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+{% endfor %}</ul>
+{% if news.size > 5 %}<button class="news-toggle" aria-expanded="false">Show older</button>{% endif %}
 
-(Jul '25) Our new paper on counterfactual longitudinal propensity score weighting is on [arxiv](https://arxiv.org/pdf/2507.10774)
-
-(June '25) Our new paper on flip interventions for weighting and trimmed with longitudinal data is on [arxiv](https://arxiv.org/abs/2506.09188)
-
-(Oct '24) We have a new paper on [arxiv](https://arxiv.org/abs/2410.13522) on fair comparisons of causal parameters; [more details on Bluesky](https://bsky.app/profile/alecmcclean.bsky.social/post/3ld7w5nsbjk2i)
-
-(May '24) I presented our ongoing work on calibrated sensitivity models at ACIC 2024 [(slides)](files/CSM_slides_ACIC2024.pdf). A working paper is up on [arxiv](https://arxiv.org/abs/2405.08738)
-
-(Mar '24) We have a new paper on [arxiv](https://arxiv.org/abs/2403.15175) on double cross-fit doubly robust estimators!  
-
---- 
+---
 ## Teaching
 ### As Course Instructor
 * *Introduction to Statistical Inference* (Summer 2022 and Spring 2024)

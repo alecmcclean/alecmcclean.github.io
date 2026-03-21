@@ -78,12 +78,13 @@ ul, ol {
 }
 
 // Generous spacing for multi-line paper entries (kramdown \\ → <br>)
-.site-main ul > li {
+// Exclude .news-list so its tighter spacing wins without specificity fights.
+.site-main ul:not(.news-list) > li {
   margin: 0 0 1rem;
   line-height: $lh-base;
 }
 
-.site-main ul > li:last-child {
+.site-main ul:not(.news-list) > li:last-child {
   margin-bottom: 0;
 }
 
@@ -302,6 +303,51 @@ tr:nth-child(even) {
   color: $c-text;
   font-weight: 500;
   opacity: 1;
+}
+
+// ─── News section ─────────────────────────────────────────────────────────────
+
+.news-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+.news-list li {
+  margin: 0 0 0.6rem;
+  line-height: $lh-base;
+}
+
+.news-date {
+  color: $c-muted;
+  font-size: 0.875rem;
+}
+
+.news-older {
+  display: none;
+}
+
+.news-toggle {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: $font-body;
+  font-size: 0.875rem;
+  color: $c-link;
+  cursor: pointer;
+  transition: opacity 0.14s ease;
+}
+
+.news-toggle:hover {
+  opacity: 0.65;
+}
+
+@media (prefers-color-scheme: dark) {
+  .news-toggle {
+    color: $c-link-dk;
+  }
 }
 
 // ─── Responsive ───────────────────────────────────────────────────────────────

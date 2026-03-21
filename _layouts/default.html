@@ -81,6 +81,20 @@
     window.addEventListener('scroll', activate, { passive: true });
     activate();
   }());
+
+  // News "Show older" toggle
+  var newsToggle = document.querySelector('.news-toggle');
+  if (newsToggle) {
+    newsToggle.addEventListener('click', function () {
+      var expanded = newsToggle.getAttribute('aria-expanded') === 'true';
+      var olderItems = Array.prototype.slice.call(document.querySelectorAll('.news-older'));
+      olderItems.forEach(function (el) {
+        el.style.display = expanded ? 'none' : 'list-item';
+      });
+      newsToggle.textContent = expanded ? 'Show older' : 'Show less';
+      newsToggle.setAttribute('aria-expanded', String(!expanded));
+    });
+  }
   </script>
 
 </body>
