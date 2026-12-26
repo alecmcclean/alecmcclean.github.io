@@ -1,0 +1,41 @@
+<div class="paper-filters" id="paper-filters" hidden>
+  <div class="filter-row" role="group" aria-label="Filter papers by topic">
+    <button type="button" class="filter" data-group="topic" data-value="all" aria-pressed="true">All topics</button>
+    {%- for t in site.data.paper_topics %}
+    <button type="button" class="filter" data-group="topic" data-value="{{ t.id }}" aria-pressed="false">{{ t.label }}</button>
+    {%- endfor %}
+  </div>
+  <div class="filter-row" role="group" aria-label="Filter papers by status">
+    <button type="button" class="filter" data-group="status" data-value="all" aria-pressed="true">Any status</button>
+    <button type="button" class="filter" data-group="status" data-value="published" aria-pressed="false">Published or in press</button>
+    <button type="button" class="filter" data-group="status" data-value="preprint" aria-pressed="false">Preprints</button>
+    <span class="filter-count" id="filter-count" role="status"></span>
+  </div>
+</div>
+<p class="paper-empty" id="paper-empty" hidden>No papers match both filters.</p>
+<ul class="paper-list">
+{%- for p in site.data.papers %}
+{%- if p.status == "published" or p.status == "in-press" %}{% assign group = "published" %}{% else %}{% assign group = "preprint" %}{% endif %}
+<li class="paper" data-topics="{{ p.topics | join: ' ' }}" data-status="{{ group }}">
+  <div class="paper-title">{{ p.title | escape }} <span class="badge badge-{{ p.status }}">{% case p.status %}{% when "published" %}Published{% when "in-press" %}In Press{% when "under-review" %}Under Review{% else %}Preprint{% endcase %}</span></div>
+  <div class="paper-authors">{{ p.authors | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
+  {%- if p.venue %}
+  <div class="paper-venue">{{ p.venue | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
+  {%- endif %}
+  {%- if p.note %}
+  <div class="paper-note">{{ p.note | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
+  {%- endif %}
+  <div class="paper-actions">
+    {%- for l in p.links %}
+    <a href="{{ l.url | escape }}">{{ l.name }}</a>
+    {%- endfor %}
+    {%- if p.abstract %}
+    <details><summary>abstract</summary><p class="paper-abstract">{{ p.abstract | strip | escape | newline_to_br }}</p></details>
+    {%- endif %}
+    {%- if p.bibtex %}
+    <details><summary>bibtex</summary><div class="paper-bibtex"><button type="button" class="copy-bibtex" hidden>Copy</button><pre>{{ p.bibtex | strip | escape }}</pre></div></details>
+    {%- endif %}
+  </div>
+</li>
+{%- endfor %}
+</ul>

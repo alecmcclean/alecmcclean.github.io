@@ -1,0 +1,280 @@
+# Selected papers, in display order. Rendered by _includes/papers.html.
+#
+# title     plain text
+# status    published | in-press | under-review | preprint  (sets the badge)
+# topics    list of topic ids; the ids and labels live in _data/paper_topics.yml
+# authors   markdown; use ***A. McClean*** for self and \* for equal contribution
+# venue     markdown (optional)
+# links     list of {name, url}
+# note      markdown (optional), shown on its own line
+# abstract  plain text (optional), copied word for word from the paper; each
+#           line is a paragraph; each
+#           line is a paragraph
+# bibtex    BibTeX entry, shown with a Copy button
+
+- title: "AI-based prognosis and chemotherapy benefit in node-positive, HR+ breast cancer: a blinded external validation on SWOG-8814 trial"
+  status: preprint
+  topics: [cancer-ai]
+  authors: 'A. M. Thompson, A. Meisner, K. S. Albain, ..., ***A. McClean***, ..., J. M. Rae, and A. K. Godwin (21 authors)'
+  venue: 'Presented at *SABCS 2026*'
+  links:
+    - {name: medrxiv, url: "https://www.medrxiv.org/content/10.64898/2026.10.21.26366092v1"}
+  abstract: |
+    Background: The benefit from adjuvant chemotherapy varies among patients with postmenopausal, node-positive, hormone receptor-positive breast cancer. Genomic assays identify patients likely to benefit from chemotherapy but are expensive and tissue consuming. AI-enabled biomarkers may provide scalable alternatives. We performed a blinded external evaluation of Ataraxis Breast CTX, a causal multi-modal AI model that integrates H&E images with clinical variables, in the phase III SWOG-8814 trial.
+    Methods: The analytic cohort comprised 677 patients (46% of the 1477 enrolled) with digitized H&E slides. Two CTX scores were evaluated: a histology-only score and a multi-modal score integrating pathology features with clinical variables. CTX weights and thresholds were locked before evaluation and SWOG-8814 data were not used for retraining. Predictions were generated blinded to outcomes and provided to SWOG for validation. The primary endpoint was disease-free survival (DFS), matching the primary endpoint of the trial.
+    Findings: The histology-only score was prognostic for DFS (HR = 1.36, 95% CI = 1.22-1.51) and added prognostic information beyond clinical variables alone (p < 0.001). The multi-modal score showed a stronger association with DFS (HR = 1.60, 95% CI = 1.44-1.78, p < 0.001) and greater discrimination than the histology-only score (C-index 0.66 vs 0.59). In exploratory analyses, modeled as a continuous score, CTX-benefit showed a treatment-by-biomarker interaction of HR of 0.82 (0.64-1.04, p = 0.053) for CET versus ET. The chemotherapy effect on DFS was numerically larger in the high-benefit subgroup (n = 480, HR = 0.79, 95% CI = 0.59-1.05) compared to the low-benefit subgroup (n = 197, HR = 0.91, 95% CI = 0.49-1.68).
+    Interpretation: In this blinded validation, CTX was significantly associated with DFS, supporting its prognostic value. In exploratory analyses, CTX demonstrated suggestive evidence of a treatment-by-biomarker interaction for chemotherapy benefit. These findings support further prospective validation of CTX as a tissue-sparing tool for recurrence-risk assessment and treatment selection.
+    Funding: National Cancer Institute, The Hope Foundation for Cancer Research, and Ataraxis AI.
+  bibtex: |
+    @article{thompson2026swog8814,
+      title   = {{AI}-based prognosis and chemotherapy benefit in node-positive, {HR+} breast cancer: a blinded external validation on {SWOG-8814} trial},
+      author  = {Thompson, Alastair M. and Meisner, Allison and Albain, Kathy S. and Tang, Cerise and Biswas, Dhruva and Park, Jungkyu and Zeng, Ken and Cappadona, Joseph and Liu, Chuwen and McClean, Alec and Berrevoets, Jeroen and Bao, Linus and Machura, Bartosz and Witowski, Jan and Geras, Krzysztof J. and Speers, Corey W. and Hayes, Daniel F. and Kalinsky, Kevin and Sharma, Priyanka and Rae, James M. and Godwin, Andrew K.},
+      journal = {medRxiv},
+      year    = {2026},
+      doi     = {10.64898/2026.10.21.26366092}
+    }
+
+- title: "An AI model identifies chemotherapy benefit in node-negative HR+/HER2- breast cancer patients from TAILORx, a phase 3 randomized clinical trial"
+  status: preprint
+  topics: [cancer-ai]
+  authors: 'N. Chan, C. Tang, D. Biswas, ..., ***A. McClean***, ..., K. J. Geras, J. A. Sparano, and TAILORx Investigators'
+  venue: 'Presented at *SABCS 2026*'
+  links:
+    - {name: medrxiv, url: "https://www.medrxiv.org/content/10.64898/2026.09.12.26362500v2"}
+  abstract: |
+    Background: The prescribing of adjuvant chemotherapy for patients with breast cancer must balance the survival benefit against treatment-related toxicities. TAILORx, a phase 3 randomized clinical trial, demonstrated that endocrine therapy alone was, on average, noninferior to chemoendocrine therapy for patients classified as intermediate risk by a 21-gene Recurrence Score (RS) assay. Uncertainty remains about the optimal strategy to identify which intermediate-RS individuals derive benefit from chemotherapy.
+    Methods: We analyzed 6735 patients from the TAILORx trial using Ataraxis Breast CTX with pathology images (H&E slides) and RS available. CTX is an AI model which integrates morphologic features extracted from H&E-stained slides with clinical variables to generate individualized predictions of prognosis (CTX-prognostic) and chemotherapy benefit (CTX-benefit). No data from TAILORx were used to train CTX and CTX was not retrained or recalibrated for this study. Analyses were prespecified in a protocol approved by ECOG-ACRIN.
+    Results: Among patients treated with endocrine therapy alone, CTX-prognostic predicted disease-free interval (DFI), with a hazard ratio per 1 SD increase of 1.651 (95% CI, 1.511-1.803, p < 0.001) and C-index of 0.736 (95% CI, 0.697-0.770). Performance was similar in patients treated with chemoendocrine therapy (hazard ratio = 1.642 [95% CI, 1.495-1.804, p < 0.001], C-index = 0.720 [95% CI, 0.681-0.756]). After adjusting for the RS, CTX-prognostic remained significantly associated with DFI in both treatment groups. In the intermediate-RS subgroup, the treatment-by-biomarker interaction for CTX-benefit was significant (p = 0.016), with patients identified as high-benefit deriving a 5.6% increase in observed 5-year DFI rates from the addition of chemotherapy, compared with no detectable benefit in low-benefit patients. Stratifying the same subgroup by RS at a threshold selecting a similar proportion of patients yielded no significant interaction (p = 0.20).
+    Conclusions: In an analysis of TAILORx, CTX-prognostic stratified patients according to their risk of recurrence. Among intermediate-RS patients, CTX-benefit identified who derived clinically meaningful benefit from adjuvant chemotherapy, a population currently not identifiable by the RS alone.
+  bibtex: |
+    @article{chan2026tailorx,
+      title   = {An {AI} model identifies chemotherapy benefit in node-negative {HR+/HER2-} breast cancer patients from {TAILORx}, a phase 3 randomized clinical trial},
+      author  = {Chan, Nancy and Tang, Cerise and Biswas, Dhruva and Park, Jungkyu and Zeng, Ken G. and Cappadona, Joseph and Liu, Chuwen and McClean, Alec and Berrevoets, Jeroen and Bao, Linus and Machura, Bartosz and Gray, Robert J. and Wang, Victoria and Witowski, Jan and Geras, Krzysztof J. and Sparano, Joseph A. and {TAILORx Investigators}},
+      journal = {medRxiv},
+      year    = {2026},
+      doi     = {10.64898/2026.09.12.26362500}
+    }
+
+- title: "Causal multi-modal AI for personalized chemosensitivity prediction"
+  status: preprint
+  topics: [cancer-ai]
+  authors: 'D. Biswas, J. Berrevoets, ***A. McClean***, L. Bao, ..., J. Witowski, and K. J. Geras (34 authors)'
+  links:
+    - {name: arxiv, url: "https://arxiv.org/abs/2609.13567"}
+  abstract: |
+    Chemotherapy improves survival for some patients with breast cancer, but doctors cannot reliably predict who. Current guidelines rely on recurrence scores as a proxy for treatment benefit, which may contribute to the overprescription of chemotherapy. Here we present a causal multi-modal AI model that predicts personalized chemosensitivity using routinely collected pathology and clinical information. We developed our model on a multi-national dataset of 9,141 patients (twelve cohorts, nine countries) and evaluated it on another 1,994 patients (five cohorts, three countries). The model generated treatment-specific recurrence probabilities for each patient, with near-perfect calibration and strong prognostic discrimination across both 5- and 10-year follow-up horizons. Moreover, its chemotherapy benefit predictions demonstrated robust predictive performance, and out-performed existing recurrence-score-based tests. Compared to the standard of care, using the model to support personally tailored therapeutic decisions could reduce the number of patients receiving chemotherapy by 30% while achieving the same recurrence-free rate. Tumors predicted to be highly chemosensitive displayed concordant molecular and morphological programs of proliferation, cell cycle progression, and replication stress. The model's predictive capabilities transferred zero-shot to non-breast cancers, indicating our causal multi-modal AI approach may provide a universal strategy to predict treatment outcomes across cancer types.
+  bibtex: |
+    @article{biswas2026causal,
+      title   = {Causal multi-modal {AI} for personalized chemosensitivity prediction},
+      author  = {Biswas, Dhruva and Berrevoets, Jeroen and McClean, Alec and Bao, Linus and Park, Jungkyu and Zeng, Ken G. and Cappadona, Joseph and Tang, Cerise and Liu, Chuwen and Machura, Bartosz and Wu, Yin and Speirs, Valerie and Soliman, Hatem and Bhargava, Rohit and Kabraji, Sheheryar and Khoury, Thaer and Page, David and Piening, Brian and Bifulco, Carlo and Meurs, Claudia and Westenend, Pieter and Chabaud, Sylvie and Lemonnier, Jerome and Cottu, Paul H. and Dalenc, Florence and Andre, Fabrice and Penault-Llorca, Frederique Madeleine and Bachelot, Thomas and Howard, Frederick and Esteva, Francisco J. and Kalinsky, Kevin and Pusztai, Lajos and Witowski, Jan and Geras, Krzysztof J.},
+      journal = {arXiv preprint arXiv:2609.13567},
+      year    = {2026}
+    }
+
+- title: "Non-overlap average treatment effect bounds"
+  status: preprint
+  topics: [positivity]
+  authors: 'H. Susmann\*, ***A. McClean***\*, and I. Díaz'
+  links:
+    - {name: arxiv, url: "https://arxiv.org/abs/2509.20206"}
+    - {name: bluesky, url: "https://bsky.app/profile/herbps10.bsky.social/post/3lzohq63sxs2e"}
+  note: '\* Equal contribution'
+  abstract: |
+    The average treatment effect (ATE), the mean difference in potential outcomes under treatment and control, is a canonical causal effect. Overlap, which says that all subjects have non-zero probability of either treatment status, is necessary to identify and estimate the ATE. When overlap fails, the standard solution is to change the estimand, and target a trimmed effect in a subpopulation satisfying overlap. When the outcome is bounded, we demonstrate that this compromise is unnecessary. We derive non-overlap bounds: partial identification bounds on the ATE that do not require overlap. The bounds have width proportional to the size of the non-overlap subpopulation, making them informative in common scenarios when overlap violations are limited. Since the bounds are non-smooth functionals, we derive smooth approximations amenable to semiparametric efficiency theory and propose a Targeted Minimum Loss-Based estimator that is √n-consistent and asymptotically normal under nonparametric conditions. A multiplier bootstrap procedure yields uniformly valid confidence sets across all non-overlap subpopulation sizes and smoothing parameters, allowing researchers to report the tightest valid interval. Formally, we compare non-overlap confidence intervals to confidence intervals based on point estimation across multiple overlap regimes. We illustrate the method via simulation studies and real-world data applications.
+  bibtex: |
+    @article{susmann2025nonoverlap,
+      title   = {Non-overlap average treatment effect bounds},
+      author  = {Susmann, Herbert P. and McClean, Alec and D{\'\i}az, Iv{\'a}n},
+      journal = {arXiv preprint arXiv:2509.20206},
+      year    = {2025}
+    }
+
+- title: "Propensity score weighting across counterfactual worlds: longitudinal effects under positivity violations"
+  status: preprint
+  topics: [positivity, interventions]
+  authors: '***A. McClean*** and I. Díaz'
+  links:
+    - {name: arxiv, url: "https://arxiv.org/abs/2507.10774"}
+    - {name: bluesky, url: "https://bsky.app/profile/alecmcclean.bsky.social/post/3lu4i4gnwrc2x"}
+  abstract: |
+    When examining a contrast between two interventions, longitudinal causal inference studies frequently encounter positivity violations when one or both regimes are impossible to observe for some subjects. Existing weighting methods either assume positivity holds or produce effects that conflate interventions' impacts on ultimate outcomes with their effects on intermediate treatments and covariates. We propose a novel class of estimands – cumulative cross-world weighted effects – that weights potential outcome differences using propensity scores adapting to positivity violations cumulatively across timepoints and simultaneously across both counterfactual treatment histories. This new estimand isolates mechanistic differences between treatment regimes, is identifiable without positivity assumptions, and circumvents the limitations of existing longitudinal methods. Further, our analysis reveals two fundamental insights about longitudinal causal inference under positivity violations. First, while mechanistically meaningful, these effects correspond to non-implementable interventions, exposing a core interpretability-implementability tradeoff. Second, the identified effects faithfully capture mechanistic differences only under a partial common support assumption; violations cause the identified functional to collapse to zero, even when the causal effect is non-zero. We develop doubly robust-style estimators that achieve asymptotic normality and parametric convergence under nonparametric assumptions on the nuisance estimators. To this end, we reformulate challenging density ratio estimation as regression function estimation, which is achievable with standard machine learning methods. We illustrate our methods through analysis of union membership's effect on earnings.
+  bibtex: |
+    @article{mcclean2025propensity,
+      title   = {Propensity score weighting across counterfactual worlds: longitudinal effects under positivity violations},
+      author  = {McClean, Alec and D{\'\i}az, Iv{\'a}n},
+      journal = {arXiv preprint arXiv:2507.10774},
+      year    = {2025}
+    }
+
+- title: "Longitudinal weighted and trimmed treatment effects with flip interventions"
+  status: in-press
+  topics: [positivity, interventions]
+  authors: '***A. McClean***, A. Levis, N. Williams, and I. Díaz'
+  venue: '*Journal of the American Statistical Association*, 2026'
+  links:
+    - {name: journal, url: "https://www.tandfonline.com/doi/full/10.1080/01621459.2026.2719783"}
+    - {name: arxiv, url: "https://arxiv.org/abs/2506.09188"}
+    - {name: bluesky, url: "https://bsky.app/profile/alecmcclean.bsky.social/post/3lrggenboy22o"}
+    - {name: slides, url: "files/acic-2025.pdf"}
+  abstract: |
+    Weighting and trimming are popular methods for addressing positivity violations in causal inference. While well-studied with single-timepoint data, standard methods do not easily generalize to address non-baseline positivity violations in longitudinal data, and remain vulnerable to such violations. In this paper, we extend weighting and trimming to longitudinal data via stochastic “flip” interventions, which maintain the treatment status of subjects who would have received the target treatment, and flip others' treatment to the target with probability equal to their weight (e.g., overlap weight, trimming indicator). We first show, in single-timepoint data, that flip interventions yield a large class of weighted average treatment effects, ascribing a novel policy interpretation to these popular weighted estimands. With longitudinal data, we then show that flip interventions provide interpretable weighting or trimming on non-baseline covariates and, crucially, yield effects that are identifiable under arbitrary positivity violations. Moreover, we demonstrate that flip interventions are policy-relevant since they could be implemented in practice. By contrast, we show that alternative approaches for weighting on non-baseline covariates fail to achieve this property. We derive flexible and efficient estimators based on efficient influence functions when the weight is a smooth function of the propensity score. Namely, we construct multiply robust-style and sequentially doubly robust-style estimators that achieve root-n consistency and asymptotic normality under nonparametric conditions. Finally, we demonstrate our methods through an analysis of the effect of union membership on earnings.
+  bibtex: |
+    @article{mcclean2026flip,
+      title   = {Longitudinal weighted and trimmed treatment effects with flip interventions},
+      author  = {McClean, Alec and Levis, Alexander W. and Williams, Nicholas and D{\'\i}az, Iv{\'a}n},
+      journal = {Journal of the American Statistical Association},
+      year    = {2026},
+      doi     = {10.1080/01621459.2026.2719783}
+    }
+
+- title: "Comparing causal parameters with many treatments and positivity violations"
+  status: published
+  topics: [positivity]
+  authors: '***A. McClean***, Y. Li, S. Bae, M. A. McAdams-DeMarco, I. Díaz, and W. Wu'
+  venue: '*Biometrika*, 2026'
+  links:
+    - {name: journal, url: "https://academic.oup.com/biomet/advance-article-abstract/doi/10.1093/biomet/asag017/8520887"}
+    - {name: arxiv, url: "https://arxiv.org/abs/2410.13522"}
+    - {name: bluesky, url: "https://bsky.app/profile/alecmcclean.bsky.social/post/3ld7w5nsbjk2i"}
+    - {name: linkedin, url: "https://www.linkedin.com/feed/update/urn:li:activity:7440530501821460480/?originTrackingId=qNx3cy5hOicfRswZrPv3CA%3D%3D"}
+    - {name: slides, url: "files/alec-mcclean-enar-presentation.pdf"}
+  abstract: |
+    Comparing outcomes across treatments is essential in medicine and public policy. To do so, researchers typically estimate a set of parameters, possibly counterfactual, with each targeting a different treatment. Treatment-specific means are commonly used, but their identification requires a positivity assumption, that every subject has a non-zero probability of receiving each treatment. This is often implausible, especially when treatment can take many values. Causal parameters based on dynamic stochastic interventions offer robustness to positivity violations. However, comparing these parameters may fail to reflect the effects of the underlying target treatments because the parameters can depend on outcomes under non-target treatments. To clarify when two parameters targeting different treatments yield a useful comparison of treatment efficacy, we propose a comparability criterion: if the conditional treatment-specific mean for one treatment is greater than that for another, then the corresponding causal parameter should also be greater. Many standard parameters fail to satisfy this criterion, but we show that only a mild positivity assumption is needed to identify parameters that yield useful comparisons. We then provide two simple examples that satisfy this criterion and are identifiable under the milder positivity assumption: trimmed and smooth trimmed treatment-specific means with multi-valued treatments. For smooth trimmed treatment-specific means, we develop doubly robust-style estimators that attain parametric convergence rates under nonparametric conditions. We illustrate our methods with an analysis of dialysis providers in New York State.
+  bibtex: |
+    @article{mcclean2026comparing,
+      title   = {Comparing causal parameters with many treatments and positivity violations},
+      author  = {McClean, Alec and Li, Yiting and Bae, Sunjae and McAdams-DeMarco, Mara A. and D{\'\i}az, Iv{\'a}n and Wu, Wenbo},
+      journal = {Biometrika},
+      volume  = {113},
+      number  = {2},
+      pages   = {asag017},
+      year    = {2026},
+      doi     = {10.1093/biomet/asag017}
+    }
+
+- title: "Stochastic interventions, sensitivity analysis, and optimal transport"
+  status: preprint
+  topics: [interventions, sensitivity]
+  authors: 'A. Levis, E. H. Kennedy, ***A. McClean***, S. Balakrishnan, and L. Wasserman'
+  links:
+    - {name: arxiv, url: "https://arxiv.org/abs/2411.14285"}
+  abstract: |
+    Recent methodological research in causal inference has focused on effects of stochastic interventions, which assign treatment randomly, often according to subject-specific covariates. In this work, we demonstrate that the usual notion of stochastic interventions have a surprising property: when there is unmeasured confounding, bounds on their effects do not collapse when the policy approaches the observational regime. As an alternative, we propose to study generalized policies, treatment rules that can depend on covariates, the natural value of treatment, and auxiliary randomness. We show that certain generalized policy formulations can resolve the "non-collapsing" bound issue: bounds narrow to a point when the target treatment distribution approaches that in the observed data. Moreover, drawing connections to the theory of optimal transport, we characterize generalized policies that minimize worst-case bound width in various sensitivity analysis models, as well as corresponding sharp bounds on their causal effects. These optimal policies are new, and can have a more parsimonious interpretation compared to their usual stochastic policy analogues. Finally, we develop flexible, efficient, and robust estimators for the sharp nonparametric bounds that emerge from the framework.
+  bibtex: |
+    @article{levis2024stochastic,
+      title   = {Stochastic interventions, sensitivity analysis, and optimal transport},
+      author  = {Levis, Alexander W. and Kennedy, Edward H. and McClean, Alec and Balakrishnan, Sivaraman and Wasserman, Larry},
+      journal = {arXiv preprint arXiv:2411.14285},
+      year    = {2024}
+    }
+
+- title: "Calibrated sensitivity models"
+  status: published
+  topics: [sensitivity]
+  authors: '***A. McClean***, Z. Branson, and E. H. Kennedy'
+  venue: '*Biometrika*, 2026'
+  links:
+    - {name: journal, url: "https://academic.oup.com/biomet/article-abstract/113/2/asag001/8442487"}
+    - {name: arxiv, url: "https://arxiv.org/abs/2405.08738"}
+    - {name: bluesky, url: "https://bsky.app/profile/alecmcclean.bsky.social/post/3leefjb6ewc2v"}
+    - {name: slides, url: "files/CSM_slides_ACIC2024.pdf"}
+  abstract: |
+    In causal inference, sensitivity models assess how unmeasured confounders could alter causal analyses, but the sensitivity parameter – which quantifies the degree of unmeasured confounding – is often difficult to interpret. For this reason, researchers sometimes compare the sensitivity parameter to an estimate of measured confounding. This is known as calibration, or benchmarking. However, calibrated estimates are not always interpreted correctly, and uncertainty in the estimate of measured confounding is rarely accounted for. To address these limitations, we propose calibrated sensitivity models, which directly bound the degree of unmeasured confounding by a multiple of measured confounding. We develop a clear framework for interpreting calibrated sensitivity models and derive statistical methods for accounting for uncertainty due to estimating measured confounding. Incorporating this uncertainty shows causal analyses may be either less or more robust to unmeasured confounding than suggested by standard approaches. We develop efficient estimators and inferential methods for bounds on the average treatment effect with three calibrated sensitivity models, establishing parametric efficiency and asymptotic normality under doubly robust style nonparametric conditions. We illustrate our methods with an analysis of the effect of mothers' smoking on infant birthweight.
+  bibtex: |
+    @article{mcclean2026calibrated,
+      title   = {Calibrated sensitivity models},
+      author  = {McClean, Alec and Branson, Zach and Kennedy, Edward H.},
+      journal = {Biometrika},
+      volume  = {113},
+      number  = {2},
+      pages   = {asag001},
+      year    = {2026},
+      doi     = {10.1093/biomet/asag001}
+    }
+
+- title: "Double Cross-fit Doubly Robust Estimators: Beyond Series Regression"
+  status: published
+  topics: [estimation]
+  authors: '***A. McClean***, S. Balakrishnan, E. H. Kennedy, and L. Wasserman'
+  venue: '*JRSSB*, 2026'
+  links:
+    - {name: journal, url: "https://academic.oup.com/jrsssb/article-abstract/88/4/1469/8551562"}
+    - {name: arxiv, url: "https://arxiv.org/abs/2403.15175"}
+    - {name: bluesky, url: "https://bsky.app/profile/alecmcclean.bsky.social/post/3leefihmly22v"}
+  note: '*Winner of Tom Ten Have award at ACIC 2023*'
+  abstract: |
+    Doubly robust estimators with cross-fitting have gained popularity in causal inference due to their favorable structure-agnostic error guarantees. However, when additional structure, such as Hölder smoothness, is available then more accurate "double cross-fit doubly robust" (DCDR) estimators can be constructed by splitting the training data and undersmoothing nuisance function estimators on independent samples. We study a DCDR estimator of the Expected Conditional Covariance, a functional of interest in causal inference and conditional independence testing. We first provide a structure-agnostic error analysis for the DCDR estimator with no assumptions on the nuisance functions or their estimators. Then, assuming the nuisance functions are Hölder smooth, but without assuming knowledge of the true smoothness level or the covariate density, we establish that DCDR estimators with several linear smoothers are √n-consistent and asymptotically normal under minimal conditions and achieve fast convergence rates in the non-√n regime. When the covariate density and smoothnesses are known, we propose a minimax rate-optimal DCDR estimator based on undersmoothed kernel regression. Moreover, we show an undersmoothed DCDR estimator satisfies a slower-than-√n central limit theorem, and that inference is possible even in the non-√n regime. Finally, we support our theoretical results with simulations, providing intuition for double cross-fitting and undersmoothing, demonstrating where our estimator achieves √n-consistency while the usual "single cross-fit" estimator fails, and illustrating asymptotic normality for the undersmoothed DCDR estimator.
+  bibtex: |
+    @article{mcclean2026double,
+      title   = {Double cross-fit doubly robust estimators: beyond series regression},
+      author  = {McClean, Alec and Balakrishnan, Sivaraman and Kennedy, Edward H. and Wasserman, Larry},
+      journal = {Journal of the Royal Statistical Society Series B: Statistical Methodology},
+      volume  = {88},
+      number  = {4},
+      pages   = {1469--1491},
+      year    = {2026},
+      doi     = {10.1093/jrsssb/qkag057}
+    }
+
+- title: "Nonparametric Estimation of Conditional Incremental Effects"
+  status: published
+  topics: [interventions, estimation]
+  authors: '***A. McClean***, Z. Branson, and E. H. Kennedy'
+  venue: '*Journal of Causal Inference*, 2024'
+  links:
+    - {name: journal, url: "https://www.degruyter.com/document/doi/10.1515/jci-2023-0024/html"}
+    - {name: arxiv, url: "https://arxiv.org/abs/2212.03578"}
+  abstract: |
+    Conditional effect estimation has great scientific and policy importance because interventions may impact subjects differently depending on their characteristics. Most research has focused on estimating the conditional average treatment effect (CATE). However, identification of the CATE requires all subjects have a non-zero probability of receiving treatment, or positivity, which may be unrealistic in practice. Instead, we propose conditional effects based on incremental propensity score interventions, which are stochastic interventions where the odds of treatment are multiplied by some factor. These effects do not require positivity for identification and can be better suited for modeling scenarios in which people cannot be forced into treatment. We develop a projection estimator and a flexible nonparametric estimator that can each estimate all the conditional effects we propose and derive model-agnostic error guarantees showing both estimators satisfy a form of double robustness. Further, we propose a summary of treatment effect heterogeneity and a test for any effect heterogeneity based on the variance of a conditional derivative effect and derive a nonparametric estimator that also satisfies a form of double robustness. Finally, we demonstrate our estimators by analyzing the effect of intensive care unit admission on mortality using a dataset from the (SPOT)light study.
+  bibtex: |
+    @article{mcclean2024conditional,
+      title   = {Nonparametric estimation of conditional incremental effects},
+      author  = {McClean, Alec and Branson, Zach and Kennedy, Edward H.},
+      journal = {Journal of Causal Inference},
+      volume  = {12},
+      number  = {1},
+      pages   = {20230024},
+      year    = {2024},
+      doi     = {10.1515/jci-2023-0024}
+    }
+
+- title: "Incremental causal effects: an introduction and review"
+  status: published
+  topics: [interventions]
+  authors: 'M. Bonvini\*, ***A. McClean***\*, Z. Branson, and E. H. Kennedy'
+  venue: '*Handbook of Matching and Weighting Adjustments for Causal Inference*, 2023'
+  links:
+    - {name: arxiv, url: "https://arxiv.org/abs/2110.10532"}
+  note: '\* Equal contribution'
+  abstract: |
+    In this chapter, we review the class of causal effects based on incremental propensity scores interventions proposed by Kennedy [2019]. The aim of incremental propensity score interventions is to estimate the effect of increasing or decreasing subjects' odds of receiving treatment; this differs from the average treatment effect, where the aim is to estimate the effect of everyone deterministically receiving versus not receiving treatment. We first present incremental causal effects for the case when there is a single binary treatment, such that it can be compared to average treatment effects and thus shed light on key concepts. In particular, a benefit of incremental effects is that positivity - a common assumption in causal inference - is not needed to identify causal effects. Then we discuss the more general case where treatment is measured at multiple time points, where positivity is more likely to be violated and thus incremental effects can be especially useful. Throughout, we motivate incremental effects with real-world applications, present nonparametric estimators for these effects, and discuss their efficiency properties, while also briefly reviewing the role of influence functions in functional estimation. Finally, we show how to interpret and analyze results using these estimators in practice, and discuss extensions and future directions.
+  bibtex: |
+    @incollection{bonvini2023incremental,
+      title     = {Incremental causal effects: an introduction and review},
+      author    = {Bonvini, Matteo and McClean, Alec and Branson, Zach and Kennedy, Edward H.},
+      booktitle = {Handbook of Matching and Weighting Adjustments for Causal Inference},
+      publisher = {Chapman and Hall/CRC},
+      year      = {2023}
+    }
+
+- title: "Incremental Propensity Score Effects for Criminology: An Application Assessing the Relationship Between Homelessness, Behavioral Health Problems, and Recidivism"
+  status: published
+  topics: [interventions]
+  authors: 'L. Jacobs, ***A. McClean***, Z. Branson, E. H. Kennedy, and A. Fixler'
+  venue: '*Journal of Quantitative Criminology*, 2024'
+  links:
+    - {name: journal, url: "https://link.springer.com/article/10.1007/s10940-024-09582-7"}
+    - {name: arxiv, url: "https://arxiv.org/abs/2305.14040"}
+  abstract: |
+    This study examines the relationship between homelessness and recidivism among people on probation with and without behavioral health problems. The study also illustrates a new way to summarize the effect of an exposure on an outcome, the Incremental Propensity Score (IPS) effect, which avoids pitfalls of other approaches commonly used in criminology. We assessed the impact of homelessness at probation start on rearrest within one year among a cohort of people on probation (n = 2,453). We estimated IPS effects, considering general and crime-specific recidivism if subjects were more or less likely to be unhoused, and assessed effect variation by behavioral health problem status. We used a doubly robust machine learning estimator to flexibly but efficiently estimate effects. A substantial intervention – reducing homelessness by roughly 65% – corresponded to a 9% reduction in the estimated average rate of recidivism (p < .05). Milder interventions showed smaller, non-significant effect sizes. Stratifying by behavioral health problem and rearrest type led to similar results without statistical significance. Minding limitations related to observational data and generalizability, this study suggests large reductions in homelessness lead to significant reductions in rearrest rates. Efforts to reduce recidivism should include interventions that make homelessness less likely, but notable differences in recidivism will require these interventions be sizable. Meanwhile, efforts to establish recidivism risk factors should consider alternative effects, like IPS effects, to maximize validity and reduce bias.
+  bibtex: |
+    @article{jacobs2024incremental,
+      title   = {Incremental propensity score effects for criminology: an application assessing the relationship between homelessness, behavioral health problems, and recidivism},
+      author  = {Jacobs, Leah A. and McClean, Alec and Branson, Zach and Kennedy, Edward H. and Fixler, Alex},
+      journal = {Journal of Quantitative Criminology},
+      volume  = {40},
+      number  = {4},
+      pages   = {707--726},
+      year    = {2024},
+      doi     = {10.1007/s10940-024-09582-7}
+    }

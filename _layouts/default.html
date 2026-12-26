@@ -12,7 +12,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Source+Serif+4:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ site.baseurl }}/css/main.css">
 
   <meta property="og:title" content="{{ page.title | default: site.title }}">
@@ -99,6 +99,60 @@
       });
       newsToggle.textContent = expanded ? 'Show older' : 'Show less';
       newsToggle.setAttribute('aria-expanded', String(!expanded));
+    });
+  }());
+
+  // ─── Paper filters ─────────────────────────────────────────────────────────
+  (function () {
+    var bar = document.getElementById('paper-filters');
+    if (!bar) return;
+    var buttons = Array.prototype.slice.call(bar.querySelectorAll('.filter'));
+    var papers  = Array.prototype.slice.call(document.querySelectorAll('.paper'));
+    var count   = document.getElementById('filter-count');
+    var empty   = document.getElementById('paper-empty');
+    var chosen  = { topic: 'all', status: 'all' };
+
+    function apply() {
+      var shown = 0;
+      papers.forEach(function (p) {
+        var match =
+          (chosen.topic === 'all' || p.getAttribute('data-topics').split(' ').indexOf(chosen.topic) !== -1) &&
+          (chosen.status === 'all' || p.getAttribute('data-status') === chosen.status);
+        p.hidden = !match;
+        if (match) shown += 1;
+      });
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(chosen[b.getAttribute('data-group')] === b.getAttribute('data-value')));
+      });
+      count.textContent = shown + ' of ' + papers.length;
+      empty.hidden = shown !== 0;
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        chosen[b.getAttribute('data-group')] = b.getAttribute('data-value');
+        apply();
+      });
+    });
+
+    bar.hidden = false;
+    apply();
+  }());
+
+  // ─── Copy BibTeX ───────────────────────────────────────────────────────────
+  (function () {
+    if (!navigator.clipboard) return;
+    Array.prototype.slice.call(document.querySelectorAll('.copy-bibtex')).forEach(function (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        navigator.clipboard.writeText(btn.parentNode.querySelector('pre').textContent).then(function () {
+          btn.textContent = 'Copied';
+        }, function () {
+          btn.textContent = 'Copy failed';
+        }).then(function () {
+          setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+        });
+      });
     });
   }());
 

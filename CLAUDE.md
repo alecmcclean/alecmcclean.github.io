@@ -20,10 +20,12 @@ Serves at `http://localhost:4000`. Requires Ruby, Bundler, and the
 
 ## Structure
 
-- `index.md` — sole content page (bio, papers, news, teaching, service)
+- `index.md` — sole content page (hero, current work, news, background,
+  papers, teaching, service)
 - `_config.yml` — site metadata (title, URL, no theme key — fully custom)
 - `_layouts/default.html` — single layout; contains all inline JS (ToC,
-  news toggle, dark mode toggle, fade-in animations)
+  news toggle, paper filters, BibTeX copy, dark mode toggle, fade-in
+  animations)
 - `_sass/vars.scss` — all design tokens (colors, fonts, sizes); edit here
   for visual changes
 - `_sass/_style.scss` — all styles in one file; imports `vars`
@@ -32,15 +34,22 @@ Serves at `http://localhost:4000`. Requires Ruby, Bundler, and the
 - `css/main.scss` — Sass entry point (`@import "style"` only)
 - `_data/news.yml` — news items in YAML, most-recent-first; the page
   renders these via Liquid
+- `_data/papers.yml` — Selected papers, in display order; fields are
+  documented at the top of the file
+- `_data/paper_topics.yml` — topic filter ids and labels
+- `_includes/papers.html` — renders the paper list and its filters
+- `_includes/icon.html` — inline SVG icons for the hero links
 - `files/` — PDFs (CV, slides) and profile photo (`am_pp.png`)
 
 ## Content conventions
 
-- All content lives in `index.md`. New top-level sections use `---`
+- Page content lives in `index.md`; papers and news live in `_data/`. New
+  top-level sections use `---`
   horizontal rules and `## Section Name` headings (kramdown auto-generates
   IDs for the floating ToC).
-- Papers: bold title + badge span, author line with `***A. McClean***` for
-  self, venue/status line, then links on a separate line.
+- Papers: add an entry to `_data/papers.yml`, with `***A. McClean***` for self.
+  Abstracts are copied word for word from the paper; leave `abstract` out if
+  the exact text is not at hand.
 - Badge classes: `badge badge-published`, `badge-in-press`,
   `badge-under-review`, `badge-preprint`.
 - News items live in `_data/news.yml` as `{date, text}` pairs. Text
@@ -110,6 +119,14 @@ primaries, PQ transfer) that browsers did not convert, so it looked gray and
 washed out. It was tone-mapped to standard sRGB and resized to 400px tall,
 with no HDR profile. Export any replacement photo as sRGB (SDR), not HDR.
 
+### Ad hoc — December 2026 refresh
+Hero with a one-sentence intro and icon links, a Current work (Ataraxis) section, and
+news moved above the papers. Papers moved to `_data/papers.yml` with topic and
+status filters and copyable BibTeX. New teal accent and Source Sans 3 /
+Source Serif 4 fonts. The numbers in Stages 2 and 8 above are superseded by
+"Design decisions" below. Deferred for later: an interactive causal inference
+demo.
+
 ## Pending work
 
 ### Stage 3 — AI paper summaries (deferred)
@@ -128,33 +145,30 @@ Add a blog section with `_posts/`, a listing page, and nav link.
 
 ### Layout
 - **Card/panel**: content lives in a raised white card (`border-radius: 7px`,
-  subtle `box-shadow`) on a warm gray chrome (`#EDECEA`). Creates depth
+  subtle `box-shadow`) on a cool gray chrome (`#EEF2F2`). Creates depth
   without heavy borders.
-- **Content width**: 680px max. Deliberately narrower than many academic
+- **Content width**: 760px max. Deliberately narrower than many academic
   sites for better readability.
 - **Floating ToC**: fixed-position sidebar, left of the card, only shown at
-  ≥ 1100px viewport width. Positioned with `calc(50% - 340px - 1.5rem - 150px)`
+  ≥ 1160px viewport width. Positioned with `calc(50% - 380px - 1.5rem - 150px)`
   to maintain a constant gap from the card. Links shift colour on scroll
   (no opacity flash).
-- **Profile photo**: floated right inside the card, 150px circle, `overflow:
-  hidden` + `object-fit: cover`.
+- **Profile photo**: 150px circle beside the hero text (110px, stacked above
+  it on phones), `overflow: hidden` + `object-fit: cover`.
 
 ### Typography
-- **Body**: Inter (Google Fonts), 15.5px, line-height 1.55.
-- **Headings**: Lora (Google Fonts, serif), weight 600. `h2` at 1.4rem
-  (~21.7px), `h3` at 1.15rem.
-- **Nav**: Inter 0.875rem, weight 500.
-- **Rationale**: Lora for headings gives academic warmth without feeling
-  old-fashioned; Inter for body is highly legible at small sizes.
+- **Body**: Source Sans 3 (Google Fonts), 17px, line-height 1.5.
+- **Headings**: Source Serif 4 (Google Fonts), weight 600. `h1` 2.1rem, `h2`
+  1.4rem, `h3` 1.15rem.
 
 ### Colour palette
 | Token | Light | Dark |
 |---|---|---|
-| Page chrome | `#EDECEA` | `#0F1217` |
-| Card bg | `#FFFFFF` | `#17191F` |
-| Body text | `#1C1A17` | `#E4DED4` |
-| Links | `#2D5FA3` | `#7AABD4` |
-| Muted | `#6B7280` | — |
+| Page chrome | `#EEF2F2` | `#0D1414` |
+| Card bg | `#FFFFFF` | `#151E1E` |
+| Body text | `#17201F` | `#DDE5E4` |
+| Links | `#0B6B68` | `#6CC7BF` |
+| Muted | `#5A6766` | — |
 
 ### Dark mode architecture
 - OS preference via `@media (prefers-color-scheme: dark)`.
@@ -171,7 +185,7 @@ Four status levels as coloured pills (`.badge` + modifier class):
 - **Published** — green (`#dcfce7` / `#166534`)
 - **In Press** — blue (`#dbeafe` / `#1e40af`)
 - **Under Review** — orange (`#ffedd5` / `#9a3412`)
-- **Preprint** — gray (`#f3f4f6` / `#4b5563`)
+- **Preprint** — gray (`#e9eeee` / `#475453`)
 Dark mode uses lower-opacity tinted backgrounds with lighter text.
 
 ### News section

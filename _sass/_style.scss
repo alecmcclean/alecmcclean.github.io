@@ -18,7 +18,15 @@
   .badge-published     { background: rgba( 34, 197,  94, 0.15); color: #86efac; }
   .badge-in-press      { background: rgba( 59, 130, 246, 0.15); color: #93c5fd; }
   .badge-under-review  { background: rgba(249, 115,  22, 0.15); color: #fdba74; }
-  .badge-preprint      { background: rgba(107, 114, 128, 0.15); color: #9ca3af; }
+  .badge-preprint      { background: rgba(148, 163, 163, 0.16); color: #a9b8b6; }
+  .news-date, .paper-authors, .paper-venue, .paper-note,
+  .filter-count        { color: rgba($c-text-dk, 0.68); }
+  .paper-authors strong { color: $c-text-dk; }
+  .site-name, .icon-links a, .filter { color: $c-text-dk; }
+  .filter, .copy-bibtex { border-color: rgba(255, 255, 255, 0.2); }
+  .filter[aria-pressed="true"] { background: $c-link-dk; border-color: $c-link-dk; color: $c-page-bg-dk; }
+  .paper-actions summary, .copy-bibtex { color: $c-link-dk; }
+  .paper-bibtex pre    { background: rgba(255, 255, 255, 0.05); }
   .news-toggle         { color: $c-link-dk; }
 }
 
@@ -37,7 +45,15 @@
   .badge-published     { background: #dcfce7; color: #166534; }
   .badge-in-press      { background: #dbeafe; color: #1e40af; }
   .badge-under-review  { background: #ffedd5; color: #9a3412; }
-  .badge-preprint      { background: #f3f4f6; color: #4b5563; }
+  .badge-preprint      { background: #e9eeee; color: #475453; }
+  .news-date, .paper-authors, .paper-venue, .paper-note,
+  .filter-count        { color: $c-muted; }
+  .paper-authors strong { color: $c-text; }
+  .site-name, .icon-links a, .filter { color: $c-text; }
+  .filter, .copy-bibtex { border-color: rgba(0, 0, 0, 0.2); }
+  .filter[aria-pressed="true"] { background: $c-link; border-color: $c-link; color: #fff; }
+  .paper-actions summary, .copy-bibtex { color: $c-link; }
+  .paper-bibtex pre    { background: $c-page-bg; }
   .news-toggle         { color: $c-link; }
 }
 
@@ -127,13 +143,13 @@ ul, ol {
 }
 
 // Multi-line paper and teaching entries (kramdown \\ → <br>)
-// Exclude .news-list so its tighter spacing wins without specificity fights.
-.site-main ul:not(.news-list) > li {
+// Exclude lists that set their own spacing, to avoid specificity fights.
+.site-main ul:not(.news-list):not(.icon-links):not(.paper-list) > li {
   margin: 0 0 0.6rem;
   line-height: 1.5;
 }
 
-.site-main ul:not(.news-list) > li:last-child {
+.site-main ul:not(.news-list):not(.icon-links):not(.paper-list) > li:last-child {
   margin-bottom: 0;
 }
 
@@ -261,15 +277,60 @@ tr:nth-child(even) {
   padding: 2.75rem 3rem;
 }
 
+// ─── Hero ─────────────────────────────────────────────────────────────────────
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.hero-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero h1 {
+  font-size: 2.1rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 0.6rem;
+}
+
+.hero-intro {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.icon-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  list-style: none;
+  margin: 1.1rem 0 0;
+  padding: 0;
+}
+
+.icon-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0;
+  font-size: 0.87rem;
+  color: $c-text;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
 // ─── Profile picture ──────────────────────────────────────────────────────────
 
 .profile-picture {
-  float: right;
   width: $img-size;
   height: $img-size;
   border-radius: 50%;
   overflow: hidden;
-  margin: 0.25rem 0 1.5rem 2rem;
   box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12);
   flex-shrink: 0;
 }
@@ -287,12 +348,12 @@ tr:nth-child(even) {
   display: none;
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1160px) {
   .toc-sidebar {
     display: block;
     position: fixed;
     // Left edge: 50% of viewport minus half card width, minus gap, minus own width
-    // = 50% - 340px - 1.5rem - 150px = calc(50% - 514px)
+    // = 50% - 380px - 1.5rem - 150px
     // Keeps a constant 1.5rem gap to the card regardless of viewport width.
     left: calc(50% - #{$width-content / 2} - 1.5rem - 150px);
     top: 5rem;
@@ -349,7 +410,139 @@ tr:nth-child(even) {
 .badge-published    { background: #dcfce7; color: #166534; }
 .badge-in-press     { background: #dbeafe; color: #1e40af; }
 .badge-under-review { background: #ffedd5; color: #9a3412; }
-.badge-preprint     { background: #f3f4f6; color: #4b5563; }
+.badge-preprint     { background: #e9eeee; color: #475453; }
+
+// ─── Papers ───────────────────────────────────────────────────────────────────
+
+.paper-filters {
+  margin: 1rem 0 1.5rem;
+}
+
+.paper-filters[hidden],
+.paper[hidden] {
+  display: none;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.filter {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  background: none;
+  color: $c-text;
+  font-family: $font-body;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.filter:hover {
+  border-color: $c-link;
+}
+
+.filter[aria-pressed="true"] {
+  background: $c-link;
+  border-color: $c-link;
+  color: #fff;
+}
+
+.filter-count {
+  margin-left: 0.4rem;
+  color: $c-muted;
+  font-size: 0.85rem;
+}
+
+.paper-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.paper {
+  margin: 0 0 1.4rem;
+  line-height: 1.45;
+}
+
+.paper-title {
+  font-weight: 600;
+}
+
+.paper-authors,
+.paper-venue,
+.paper-note {
+  color: $c-muted;
+  font-size: 0.95rem;
+}
+
+.paper-authors strong {
+  color: $c-text;
+  font-weight: 600;
+}
+
+.paper-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.9rem;
+  font-size: 0.92rem;
+}
+
+.paper-actions summary {
+  color: $c-link;
+  cursor: pointer;
+}
+
+// An open abstract or BibTeX entry takes its own full-width row
+.paper-actions details[open] {
+  flex-basis: 100%;
+}
+
+.paper-abstract {
+  margin: 0.4rem 0 0.6rem;
+}
+
+.paper-bibtex {
+  position: relative;
+  margin: 0.4rem 0 0.6rem;
+}
+
+.paper-bibtex pre {
+  margin: 0;
+  padding: 0.8rem 5rem 0.8rem 1rem;
+  border-radius: 5px;
+  background: $c-page-bg;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.copy-bibtex {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  background: none;
+  color: $c-link;
+  font-family: $font-body;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid $c-link;
+  outline-offset: 2px;
+}
 
 // ─── News section ─────────────────────────────────────────────────────────────
 
@@ -403,13 +596,27 @@ tr:nth-child(even) {
   transform: translateY(0);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-in-ready { opacity: 1; transform: none; transition: none; }
+}
+
 // ─── Responsive ───────────────────────────────────────────────────────────────
 
 @media (max-width: 640px) {
   .profile-picture {
     width: 110px;
     height: 110px;
-    margin: 0.1rem 0 1rem 1.25rem;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .paper-bibtex pre {
+    padding: 2.4rem 0.8rem 0.8rem;
   }
 
   .content-card {
@@ -419,12 +626,6 @@ tr:nth-child(even) {
 }
 
 @media (max-width: 480px) {
-  .site-header .page-wrap {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
-  }
-
   .site-nav ul {
     gap: 1rem;
   }
