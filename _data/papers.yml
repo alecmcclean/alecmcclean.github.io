@@ -1,0 +1,242 @@
+# Selected papers, in display order. Rendered by _includes/papers.html.
+#
+# title     plain text
+# status    published | in-press | under-review | preprint  (sets the badge)
+# topics    list of topic ids; the ids and labels live in _data/paper_topics.yml
+# authors   markdown; use ***A. McClean*** for self and \* for equal contribution
+# venue     markdown (optional)
+# links     list of {name, url}
+# note      markdown (optional), shown on its own line
+# abstract  plain text (optional), copied word for word from the paper
+# bibtex    BibTeX entry, shown with a Copy button
+
+- title: "AI-based prognosis and chemotherapy benefit in node-positive, HR+ breast cancer: a blinded external validation on SWOG-8814 trial"
+  status: preprint
+  topics: [cancer-ai]
+  authors: 'A. M. Thompson, A. Meisner, K. S. Albain, ..., ***A. McClean***, ..., J. M. Rae, and A. K. Godwin (21 authors)'
+  venue: 'Presented at *SABCS 2026*'
+  links:
+    - {name: medrxiv, url: "https://www.medrxiv.org/content/10.64898/2026.10.21.26366092v1"}
+  bibtex: |
+    @article{thompson2026swog8814,
+      title   = {{AI}-based prognosis and chemotherapy benefit in node-positive, {HR+} breast cancer: a blinded external validation on {SWOG-8814} trial},
+      author  = {Thompson, Alastair M. and Meisner, Allison and Albain, Kathy S. and Tang, Cerise and Biswas, Dhruva and Park, Jungkyu and Zeng, Ken and Cappadona, Joseph and Liu, Chuwen and McClean, Alec and Berrevoets, Jeroen and Bao, Linus and Machura, Bartosz and Witowski, Jan and Geras, Krzysztof J. and Speers, Corey W. and Hayes, Daniel F. and Kalinsky, Kevin and Sharma, Priyanka and Rae, James M. and Godwin, Andrew K.},
+      journal = {medRxiv},
+      year    = {2026},
+      doi     = {10.64898/2026.10.21.26366092}
+    }
+
+- title: "An AI model identifies chemotherapy benefit in node-negative HR+/HER2- breast cancer patients from TAILORx, a phase 3 randomized clinical trial"
+  status: preprint
+  topics: [cancer-ai]
+  authors: 'N. Chan, C. Tang, D. Biswas, ..., ***A. McClean***, ..., K. J. Geras, J. A. Sparano, and TAILORx Investigators'
+  venue: 'Presented at *SABCS 2026*'
+  links:
+    - {name: medrxiv, url: "https://www.medrxiv.org/content/10.64898/2026.09.12.26362500v2"}
+  bibtex: |
+    @article{chan2026tailorx,
+      title   = {An {AI} model identifies chemotherapy benefit in node-negative {HR+/HER2-} breast cancer patients from {TAILORx}, a phase 3 randomized clinical trial},
+      author  = {Chan, Nancy and Tang, Cerise and Biswas, Dhruva and Park, Jungkyu and Zeng, Ken G. and Cappadona, Joseph and Liu, Chuwen and McClean, Alec and Berrevoets, Jeroen and Bao, Linus and Machura, Bartosz and Gray, Robert J. and Wang, Victoria and Witowski, Jan and Geras, Krzysztof J. and Sparano, Joseph A. and {TAILORx Investigators}},
+      journal = {medRxiv},
+      year    = {2026},
+      doi     = {10.64898/2026.09.12.26362500}
+    }
+
+- title: "Causal multi-modal AI for personalized chemosensitivity prediction"
+  status: preprint
+  topics: [cancer-ai]
+  authors: 'D. Biswas, J. Berrevoets, ***A. McClean***, L. Bao, ..., J. Witowski, and K. J. Geras (34 authors)'
+  links:
+    - {name: arxiv, url: "https://arxiv.org/abs/2609.13567"}
+  bibtex: |
+    @article{biswas2026causal,
+      title   = {Causal multi-modal {AI} for personalized chemosensitivity prediction},
+      author  = {Biswas, Dhruva and Berrevoets, Jeroen and McClean, Alec and Bao, Linus and Park, Jungkyu and Zeng, Ken G. and Cappadona, Joseph and Tang, Cerise and Liu, Chuwen and Machura, Bartosz and Wu, Yin and Speirs, Valerie and Soliman, Hatem and Bhargava, Rohit and Kabraji, Sheheryar and Khoury, Thaer and Page, David and Piening, Brian and Bifulco, Carlo and Meurs, Claudia and Westenend, Pieter and Chabaud, Sylvie and Lemonnier, Jerome and Cottu, Paul H. and Dalenc, Florence and Andre, Fabrice and Penault-Llorca, Frederique Madeleine and Bachelot, Thomas and Howard, Frederick and Esteva, Francisco J. and Kalinsky, Kevin and Pusztai, Lajos and Witowski, Jan and Geras, Krzysztof J.},
+      journal = {arXiv preprint arXiv:2609.13567},
+      year    = {2026}
+    }
+
+- title: "Non-overlap average treatment effect bounds"
+  status: preprint
+  topics: [positivity]
+  authors: 'H. Susmann\*, ***A. McClean***\*, and I. Díaz'
+  links:
+    - {name: arxiv, url: "https://arxiv.org/abs/2509.20206"}
+    - {name: bluesky, url: "https://bsky.app/profile/herbps10.bsky.social/post/3lzohq63sxs2e"}
+  note: '\* Equal contribution'
+  bibtex: |
+    @article{susmann2025nonoverlap,
+      title   = {Non-overlap average treatment effect bounds},
+      author  = {Susmann, Herbert P. and McClean, Alec and D{\'\i}az, Iv{\'a}n},
+      journal = {arXiv preprint arXiv:2509.20206},
+      year    = {2025}
+    }
+
+- title: "Propensity score weighting across counterfactual worlds: longitudinal effects under positivity violations"
+  status: preprint
+  topics: [positivity, interventions]
+  authors: '***A. McClean*** and I. Díaz'
+  links:
+    - {name: arxiv, url: "https://arxiv.org/abs/2507.10774"}
+    - {name: bluesky, url: "https://bsky.app/profile/alecmcclean.bsky.social/post/3lu4i4gnwrc2x"}
+  bibtex: |
+    @article{mcclean2025propensity,
+      title   = {Propensity score weighting across counterfactual worlds: longitudinal effects under positivity violations},
+      author  = {McClean, Alec and D{\'\i}az, Iv{\'a}n},
+      journal = {arXiv preprint arXiv:2507.10774},
+      year    = {2025}
+    }
+
+- title: "Longitudinal weighted and trimmed treatment effects with flip interventions"
+  status: in-press
+  topics: [positivity, interventions]
+  authors: '***A. McClean***, A. Levis, N. Williams, and I. Díaz'
+  venue: '*Journal of the American Statistical Association*, 2026'
+  links:
+    - {name: journal, url: "https://www.tandfonline.com/doi/full/10.1080/01621459.2026.2719783"}
+    - {name: arxiv, url: "https://arxiv.org/abs/2506.09188"}
+    - {name: bluesky, url: "https://bsky.app/profile/alecmcclean.bsky.social/post/3lrggenboy22o"}
+    - {name: slides, url: "files/acic-2025.pdf"}
+  bibtex: |
+    @article{mcclean2026flip,
+      title   = {Longitudinal weighted and trimmed treatment effects with flip interventions},
+      author  = {McClean, Alec and Levis, Alexander W. and Williams, Nicholas and D{\'\i}az, Iv{\'a}n},
+      journal = {Journal of the American Statistical Association},
+      year    = {2026},
+      doi     = {10.1080/01621459.2026.2719783}
+    }
+
+- title: "Comparing causal parameters with many treatments and positivity violations"
+  status: published
+  topics: [positivity]
+  authors: '***A. McClean***, Y. Li, S. Bae, M. A. McAdams-DeMarco, I. Díaz, and W. Wu'
+  venue: '*Biometrika*, 2026'
+  links:
+    - {name: journal, url: "https://academic.oup.com/biomet/advance-article-abstract/doi/10.1093/biomet/asag017/8520887"}
+    - {name: arxiv, url: "https://arxiv.org/abs/2410.13522"}
+    - {name: bluesky, url: "https://bsky.app/profile/alecmcclean.bsky.social/post/3ld7w5nsbjk2i"}
+    - {name: linkedin, url: "https://www.linkedin.com/feed/update/urn:li:activity:7440530501821460480/?originTrackingId=qNx3cy5hOicfRswZrPv3CA%3D%3D"}
+    - {name: slides, url: "files/alec-mcclean-enar-presentation.pdf"}
+  bibtex: |
+    @article{mcclean2026comparing,
+      title   = {Comparing causal parameters with many treatments and positivity violations},
+      author  = {McClean, Alec and Li, Yiting and Bae, Sunjae and McAdams-DeMarco, Mara A. and D{\'\i}az, Iv{\'a}n and Wu, Wenbo},
+      journal = {Biometrika},
+      volume  = {113},
+      number  = {2},
+      pages   = {asag017},
+      year    = {2026},
+      doi     = {10.1093/biomet/asag017}
+    }
+
+- title: "Stochastic interventions, sensitivity analysis, and optimal transport"
+  status: preprint
+  topics: [interventions, sensitivity]
+  authors: 'A. Levis, E. H. Kennedy, ***A. McClean***, S. Balakrishnan, and L. Wasserman'
+  links:
+    - {name: arxiv, url: "https://arxiv.org/abs/2411.14285"}
+  bibtex: |
+    @article{levis2024stochastic,
+      title   = {Stochastic interventions, sensitivity analysis, and optimal transport},
+      author  = {Levis, Alexander W. and Kennedy, Edward H. and McClean, Alec and Balakrishnan, Sivaraman and Wasserman, Larry},
+      journal = {arXiv preprint arXiv:2411.14285},
+      year    = {2024}
+    }
+
+- title: "Calibrated sensitivity models"
+  status: published
+  topics: [sensitivity]
+  authors: '***A. McClean***, Z. Branson, and E. H. Kennedy'
+  venue: '*Biometrika*, 2026'
+  links:
+    - {name: journal, url: "https://academic.oup.com/biomet/article-abstract/113/2/asag001/8442487"}
+    - {name: arxiv, url: "https://arxiv.org/abs/2405.08738"}
+    - {name: bluesky, url: "https://bsky.app/profile/alecmcclean.bsky.social/post/3leefjb6ewc2v"}
+    - {name: slides, url: "files/CSM_slides_ACIC2024.pdf"}
+  bibtex: |
+    @article{mcclean2026calibrated,
+      title   = {Calibrated sensitivity models},
+      author  = {McClean, Alec and Branson, Zach and Kennedy, Edward H.},
+      journal = {Biometrika},
+      volume  = {113},
+      number  = {2},
+      pages   = {asag001},
+      year    = {2026},
+      doi     = {10.1093/biomet/asag001}
+    }
+
+- title: "Double Cross-fit Doubly Robust Estimators: Beyond Series Regression"
+  status: published
+  topics: [estimation]
+  authors: '***A. McClean***, S. Balakrishnan, E. H. Kennedy, and L. Wasserman'
+  venue: '*JRSSB*, 2026'
+  links:
+    - {name: journal, url: "https://academic.oup.com/jrsssb/article-abstract/88/4/1469/8551562"}
+    - {name: arxiv, url: "https://arxiv.org/abs/2403.15175"}
+    - {name: bluesky, url: "https://bsky.app/profile/alecmcclean.bsky.social/post/3leefihmly22v"}
+  note: '*Winner of Tom Ten Have award at ACIC 2023*'
+  bibtex: |
+    @article{mcclean2026double,
+      title   = {Double cross-fit doubly robust estimators: beyond series regression},
+      author  = {McClean, Alec and Balakrishnan, Sivaraman and Kennedy, Edward H. and Wasserman, Larry},
+      journal = {Journal of the Royal Statistical Society Series B: Statistical Methodology},
+      volume  = {88},
+      number  = {4},
+      pages   = {1469--1491},
+      year    = {2026},
+      doi     = {10.1093/jrsssb/qkag057}
+    }
+
+- title: "Nonparametric Estimation of Conditional Incremental Effects"
+  status: published
+  topics: [interventions, estimation]
+  authors: '***A. McClean***, Z. Branson, and E. H. Kennedy'
+  venue: '*Journal of Causal Inference*, 2024'
+  links:
+    - {name: journal, url: "https://www.degruyter.com/document/doi/10.1515/jci-2023-0024/html"}
+    - {name: arxiv, url: "https://arxiv.org/abs/2212.03578"}
+  bibtex: |
+    @article{mcclean2024conditional,
+      title   = {Nonparametric estimation of conditional incremental effects},
+      author  = {McClean, Alec and Branson, Zach and Kennedy, Edward H.},
+      journal = {Journal of Causal Inference},
+      volume  = {12},
+      number  = {1},
+      pages   = {20230024},
+      year    = {2024},
+      doi     = {10.1515/jci-2023-0024}
+    }
+
+- title: "Incremental causal effects: an introduction and review"
+  status: published
+  topics: [interventions]
+  authors: 'M. Bonvini\*, ***A. McClean***\*, Z. Branson, and E. H. Kennedy'
+  venue: '*Handbook of Matching and Weighting Adjustments for Causal Inference*, 2023'
+  links:
+    - {name: arxiv, url: "https://arxiv.org/abs/2110.10532"}
+  note: '\* Equal contribution'
+  bibtex: |
+    @incollection{bonvini2023incremental,
+      title     = {Incremental causal effects: an introduction and review},
+      author    = {Bonvini, Matteo and McClean, Alec and Branson, Zach and Kennedy, Edward H.},
+      booktitle = {Handbook of Matching and Weighting Adjustments for Causal Inference},
+      publisher = {Chapman and Hall/CRC},
+      year      = {2023}
+    }
+
+- title: "Incremental Propensity Score Effects for Criminology: An Application Assessing the Relationship Between Homelessness, Behavioral Health Problems, and Recidivism"
+  status: published
+  topics: [interventions]
+  authors: 'L. Jacobs, ***A. McClean***, Z. Branson, E. H. Kennedy, and A. Fixler'
+  venue: '*Journal of Quantitative Criminology*, 2024'
+  links:
+    - {name: journal, url: "https://link.springer.com/article/10.1007/s10940-024-09582-7"}
+    - {name: arxiv, url: "https://arxiv.org/abs/2305.14040"}
+  bibtex: |
+    @article{jacobs2024incremental,
+      title   = {Incremental propensity score effects for criminology: an application assessing the relationship between homelessness, behavioral health problems, and recidivism},
+      author  = {Jacobs, Leah A. and McClean, Alec and Branson, Zach and Kennedy, Edward H. and Fixler, Alex},
+      journal = {Journal of Quantitative Criminology},
+      year    = {2024},
+      doi     = {10.1007/s10940-024-09582-7}
+    }
