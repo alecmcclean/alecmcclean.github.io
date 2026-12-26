@@ -5,8 +5,7 @@ layout: default
 <div class="hero">
 <div class="hero-text">
 <h1>Alec McClean</h1>
-<p class="hero-headline">I build AI models for cancer prognosis and treatment selection, and develop statistical methods for causal inference.</p>
-<p class="hero-role">Research Scientist at <a href="https://www.ataraxis.ai/">Ataraxis AI</a></p>
+<p class="hero-intro">I am a Research Scientist at <a href="https://www.ataraxis.ai/">Ataraxis AI</a>, where I build cutting-edge AI models for cancer prognosis and treatment selection.</p>
 <ul class="icon-links">
 <li><a href="https://scholar.google.com/citations?user=lsB4VsUAAAAJ&amp;hl=en">{% include icon.html name="scholar" %}<span>Scholar</span></a></li>
 <li><a href="https://github.com/alecmcclean">{% include icon.html name="github" %}<span>GitHub</span></a></li>
@@ -23,11 +22,7 @@ layout: default
 
 ## Current work
 
-At [Ataraxis AI](https://www.ataraxis.ai/), I work on AI models that combine pathology images with clinical data to estimate a patient's prognosis and how much they stand to benefit from chemotherapy. Recent papers:
-
-* [Validation on the SWOG-8814 trial](https://www.medrxiv.org/content/10.64898/2026.10.21.26366092v1) in node-positive, HR+ breast cancer, presented at *SABCS 2026*
-* [Chemotherapy benefit in the TAILORx trial](https://www.medrxiv.org/content/10.64898/2026.09.12.26362500v2) in node-negative, HR+/HER2- breast cancer, presented at *SABCS 2026*
-* [Causal multi-modal AI](https://arxiv.org/abs/2609.13567) for personalized chemosensitivity prediction
+At Ataraxis AI, I work on causal multi-modal AI models that leverage pathology images and clinical data to predict prognosis and the benefit of chemotherapy for patients with breast cancer. Our paper on the model is on [arxiv](https://arxiv.org/abs/2609.13567). Recently, we evaluated the model with data from two phase 3 randomized trials, [TAILORx](https://www.medrxiv.org/content/10.64898/2026.09.12.26362500v2) and [SWOG-8814](https://www.medrxiv.org/content/10.64898/2026.10.21.26366092v1), and both papers were presented at *SABCS 2026*.
 
 ---
 ## News

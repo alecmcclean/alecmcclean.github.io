@@ -30,7 +30,7 @@
     <a href="{{ l.url | escape }}">{{ l.name }}</a>
     {%- endfor %}
     {%- if p.abstract %}
-    <details><summary>abstract</summary><p class="paper-abstract">{{ p.abstract | strip | escape }}</p></details>
+    <details><summary>abstract</summary><p class="paper-abstract">{{ p.abstract | strip | escape | newline_to_br }}</p></details>
     {%- endif %}
     {%- if p.bibtex %}
     <details><summary>bibtex</summary><div class="paper-bibtex"><button type="button" class="copy-bibtex" hidden>Copy</button><pre>{{ p.bibtex | strip | escape }}</pre></div></details>

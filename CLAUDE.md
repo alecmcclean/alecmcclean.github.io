@@ -120,7 +120,7 @@ washed out. It was tone-mapped to standard sRGB and resized to 400px tall,
 with no HDR profile. Export any replacement photo as sRGB (SDR), not HDR.
 
 ### Ad hoc — December 2026 refresh
-Hero with headline and icon links, a Current work (Ataraxis) section, and
+Hero with a one-sentence intro and icon links, a Current work (Ataraxis) section, and
 news moved above the papers. Papers moved to `_data/papers.yml` with topic and
 status filters and copyable BibTeX. New teal accent and Source Sans 3 /
 Source Serif 4 fonts. The numbers in Stages 2 and 8 above are superseded by
