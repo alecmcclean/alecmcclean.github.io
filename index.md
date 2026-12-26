@@ -22,7 +22,7 @@ My research develops nonparametric statistical methods that leverage machine lea
 
 ---
 ## Selected papers
-[Google Scholar](https://scholar.google.com/citations?user=lsB4VsUAAAAJ&hl=en) and [CV](files/Alec_McClean_CV.pdf) (current as of October 2025)
+[Google Scholar](https://scholar.google.com/citations?user=lsB4VsUAAAAJ&hl=en) and [most recent CV](files/Alec_McClean_CV.pdf)
 
 - **AI-based prognosis and chemotherapy benefit in node-positive, HR+ breast cancer: a blinded external validation on SWOG-8814 trial** <span class="badge badge-preprint">Preprint</span> \\
 	A. M. Thompson, A. Meisner, K. S. Albain, ..., ***A. McClean***, ..., J. M. Rae, and A. K. Godwin (21 authors) \\
