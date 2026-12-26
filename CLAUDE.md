@@ -157,7 +157,9 @@ Add a blog section with `_posts/`, a listing page, and nav link.
 | Muted | `#6B7280` | — |
 
 ### Dark mode architecture
-- OS preference via `@media (prefers-color-scheme: dark)`.
+- OS preference via `@media (prefers-color-scheme: dark)`, scoped to
+  `html:not([data-theme="light"])`. Keep that scope: without it, the base
+  styles later in `_style.scss` override the dark colours.
 - Manual override via `html[data-theme="dark"|"light"]` attribute (higher
   specificity than media query due to attribute selector).
 - Both consume the same `@mixin dark-theme` / `@mixin light-theme` in SCSS.
