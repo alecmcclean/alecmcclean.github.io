@@ -6,7 +6,7 @@ This file provides guidance to Claude Code when working with this repository.
 
 A personal academic website for Alec McClean, built with Jekyll and a fully
 custom layout (the researcher theme has been removed entirely). Hosted on
-GitHub Pages at alecmcclean.com.
+GitHub Pages at alecmcclean.github.io.
 
 ## Local development
 
