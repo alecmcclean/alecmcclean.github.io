@@ -22,7 +22,19 @@ My research develops nonparametric statistical methods that leverage machine lea
 
 ---
 ## Selected papers
-[Google Scholar](https://scholar.google.com/citations?user=lsB4VsUAAAAJ&hl=en) and [CV](files/Alec_McClean_CV.pdf) (current as of October 2025)
+[Google Scholar](https://scholar.google.com/citations?user=lsB4VsUAAAAJ&hl=en) and [most recent CV](files/Alec_McClean_CV.pdf)
+
+- **AI-based prognosis and chemotherapy benefit in node-positive, HR+ breast cancer: a blinded external validation on SWOG-8814 trial** <span class="badge badge-preprint">Preprint</span> \\
+	A. M. Thompson, A. Meisner, K. S. Albain, ..., ***A. McClean***, ..., J. M. Rae, and A. K. Godwin (21 authors) \\
+	Presented at *SABCS 2026*, [medrxiv](https://www.medrxiv.org/content/10.64898/2026.10.21.26366092v1)
+
+- **An AI model identifies chemotherapy benefit in node-negative HR+/HER2- breast cancer patients from TAILORx, a phase 3 randomized clinical trial** <span class="badge badge-preprint">Preprint</span> \\
+	N. Chan, C. Tang, D. Biswas, ..., ***A. McClean***, ..., K. J. Geras, J. A. Sparano, and TAILORx Investigators \\
+	Presented at *SABCS 2026*, [medrxiv](https://www.medrxiv.org/content/10.64898/2026.09.12.26362500v2)
+
+- **Causal multi-modal AI for personalized chemosensitivity prediction** <span class="badge badge-preprint">Preprint</span> \\
+	D. Biswas, J. Berrevoets, ***A. McClean***, L. Bao, ..., J. Witowski, and K. J. Geras (34 authors) \\
+	[arxiv](https://arxiv.org/abs/2609.13567)
 
 - **Non-overlap average treatment effect bounds** <span class="badge badge-preprint">Preprint</span> \\
 	H. Susmann\*, ***A.McClean\****, and I. Díaz \\
@@ -33,11 +45,11 @@ My research develops nonparametric statistical methods that leverage machine lea
 	***A. McClean*** and I. Díaz \\
 	[arxiv](https://arxiv.org/pdf/2507.10774), [bluesky](https://bsky.app/profile/alecmcclean.bsky.social/post/3lu4i4gnwrc2x)
 
-- **Longitudinal weighted and trimmed treatment effects with flip interventions** <span class="badge badge-under-review">Under Review</span> \\
+- **Longitudinal weighted and trimmed treatment effects with flip interventions** <span class="badge badge-in-press">In Press</span> \\
 	***A. McClean***, A. Levis, N. Williams, and I. Díaz \\
-	[arxiv](https://arxiv.org/abs/2506.09188), [bluesky](https://bsky.app/profile/alecmcclean.bsky.social/post/3lrggenboy22o), [slides](files/acic-2025.pdf)
+	*Journal of the American Statistical Association*, 2026, [journal](https://www.tandfonline.com/doi/full/10.1080/01621459.2026.2719783), [arxiv](https://arxiv.org/abs/2506.09188), [bluesky](https://bsky.app/profile/alecmcclean.bsky.social/post/3lrggenboy22o), [slides](files/acic-2025.pdf)
 
-- **Comparing causal parameters with many treatments and positivity violations** <span class="badge badge-in-press">In Press</span> \\
+- **Comparing causal parameters with many treatments and positivity violations** <span class="badge badge-published">Published</span> \\
 	***A. McClean***, Y. Li, S. Bae, M. A. McAdams-DeMarco, I. Díaz, and W. Wu \\
 	*Biometrika*, 2026, [journal](https://academic.oup.com/biomet/advance-article-abstract/doi/10.1093/biomet/asag017/8520887), [arxiv](https://arxiv.org/abs/2410.13522), [bluesky](https://bsky.app/profile/alecmcclean.bsky.social/post/3ld7w5nsbjk2i), [linkedin](https://www.linkedin.com/feed/update/urn:li:activity:7440530501821460480/?originTrackingId=qNx3cy5hOicfRswZrPv3CA%3D%3D), [slides](files/alec-mcclean-enar-presentation.pdf)
 
@@ -45,13 +57,13 @@ My research develops nonparametric statistical methods that leverage machine lea
 	A. Levis, E. H. Kennedy, ***A. McClean***, S. Balakrishnan, and L. Wasserman \\
 	[arxiv](https://www.arxiv.org/abs/2411.14285) 
 
-- **Calibrated sensitivity models** <span class="badge badge-in-press">In Press</span> \\
+- **Calibrated sensitivity models** <span class="badge badge-published">Published</span> \\
 	***A. McClean***, Z. Branson, and E.H. Kennedy \\
-	*Biometrika*, 2026, [journal](https://academic.oup.com/biomet/advance-article-abstract/doi/10.1093/biomet/asag001/8442487), [arxiv](https://arxiv.org/abs/2405.08738), [bluesky](https://bsky.app/profile/alecmcclean.bsky.social/post/3leefjb6ewc2v), [slides](files/CSM_slides_ACIC2024)
+	*Biometrika*, 2026, [journal](https://academic.oup.com/biomet/article-abstract/113/2/asag001/8442487), [arxiv](https://arxiv.org/abs/2405.08738), [bluesky](https://bsky.app/profile/alecmcclean.bsky.social/post/3leefjb6ewc2v), [slides](files/CSM_slides_ACIC2024.pdf)
 
-- **Double Cross-fit Doubly Robust Estimators: Beyond Series Regression** <span class="badge badge-in-press">In Press</span> \\
+- **Double Cross-fit Doubly Robust Estimators: Beyond Series Regression** <span class="badge badge-published">Published</span> \\
 	***A. McClean***, S. Balakrishnan, E.H. Kennedy, and L. Wasserman \\
-	Accepted at *JRSSB*, [arxiv](https://arxiv.org/abs/2403.15175), [bluesky](https://bsky.app/profile/alecmcclean.bsky.social/post/3leefihmly22v) \\
+	*JRSSB*, 2026, [journal](https://academic.oup.com/jrsssb/article-abstract/88/4/1469/8551562), [arxiv](https://arxiv.org/abs/2403.15175), [bluesky](https://bsky.app/profile/alecmcclean.bsky.social/post/3leefihmly22v) \\
 	*Winner of Tom Ten Have award at ACIC 2023*, 
 
 - **Nonparametric Estimation of Conditional Incremental Effects** <span class="badge badge-published">Published</span> \\
