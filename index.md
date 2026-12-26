@@ -22,7 +22,7 @@ layout: default
 
 ## Current work
 
-At Ataraxis AI, I work on causal multi-modal AI models that leverage pathology images and clinical data to predict prognosis and the benefit of chemotherapy for patients with breast cancer. Our paper on the model is on [arxiv](https://arxiv.org/abs/2609.13567). Recently, we evaluated the model with data from two phase 3 randomized trials, [TAILORx](https://www.medrxiv.org/content/10.64898/2026.09.12.26362500v2) and [SWOG-8814](https://www.medrxiv.org/content/10.64898/2026.10.21.26366092v1), and both papers were presented at *SABCS 2026*.
+At Ataraxis AI, I work on causal multi-modal AI models that leverage pathology images and clinical data to predict prognosis and the benefit of chemotherapy for patients with breast cancer. Our paper on the model is on [arxiv](https://arxiv.org/abs/2609.13567). Recently, we evaluated the model with data from two phase III randomized trials, [TAILORx](https://www.medrxiv.org/content/10.64898/2026.09.12.26362500v2) and [SWOG-8814](https://www.medrxiv.org/content/10.64898/2026.10.21.26366092v1), and both papers were presented at *SABCS 2026*.
 
 ---
 ## News
