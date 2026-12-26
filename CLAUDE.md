@@ -104,6 +104,12 @@ corresponding news items added at the top of `_data/news.yml`.
 - List item spacing (papers, teaching): margin 1rem → **0.6rem**,
   line-height **1.5**
 
+### Ad hoc — December 2026 profile photo colour
+The original `files/am_pp.png` was an iPhone HDR export (Display P3
+primaries, PQ transfer) that browsers did not convert, so it looked gray and
+washed out. It was tone-mapped to standard sRGB and resized to 400px tall,
+with no HDR profile. Export any replacement photo as sRGB (SDR), not HDR.
+
 ## Pending work
 
 ### Stage 3 — AI paper summaries (deferred)
@@ -117,16 +123,6 @@ publishing. Do not implement until summaries have been written and approved.
 Add a blog section with `_posts/`, a listing page, and nav link.
 **Deferred because**: no posts are ready. Do not implement until at least
 5 posts are ready to publish. Empty-state scaffold risks looking unfinished.
-
-### Profile photo colour — unresolved
-The profile photo (`files/am_pp.png`) appears washed out on the page
-compared to macOS Preview. Root cause identified: the original photo is a
-Display P3 + HDR gain map image (shot on iPhone with Smart HDR). Preview
-renders the HDR-boosted version; browsers show only the SDR base layer,
-which is intentionally less vivid. Attempts to convert via `sips` have not
-resolved this. **Next step**: obtain or export a non-HDR version of the
-photo (e.g. from Photos app with explicit sRGB export, or re-shoot without
-Smart HDR), replace `files/am_pp.png`, and commit.
 
 ## Design decisions
 
