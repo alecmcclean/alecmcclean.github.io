@@ -12,7 +12,6 @@ layout: default
 <li><a href="https://www.linkedin.com/in/alec-mcclean/">{% include icon.html name="linkedin" %}<span>LinkedIn</span></a></li>
 <li><a href="https://bsky.app/profile/alecmcclean.bsky.social">{% include icon.html name="bluesky" %}<span>Bluesky</span></a></li>
 <li><a href="mailto:amcclean@alumni.cmu.edu">{% include icon.html name="email" %}<span>Email</span></a></li>
-<li><a href="files/Alec_McClean_CV.pdf">{% include icon.html name="cv" %}<span>CV</span></a></li>
 </ul>
 </div>
 <div class="profile-picture">
@@ -42,7 +41,7 @@ My research develops nonparametric statistical methods that leverage machine lea
 
 ---
 ## Selected papers
-[Google Scholar](https://scholar.google.com/citations?user=lsB4VsUAAAAJ&hl=en) and [most recent CV](files/Alec_McClean_CV.pdf)
+[Google Scholar](https://scholar.google.com/citations?user=lsB4VsUAAAAJ&hl=en)
 
 {::nomarkdown}
 {% include papers.html %}

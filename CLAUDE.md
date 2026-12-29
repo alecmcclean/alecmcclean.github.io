@@ -39,7 +39,7 @@ Serves at `http://localhost:4000`. Requires Ruby, Bundler, and the
 - `_data/paper_topics.yml` — topic filter ids and labels
 - `_includes/papers.html` — renders the paper list and its filters
 - `_includes/icon.html` — inline SVG icons for the hero links
-- `files/` — PDFs (CV, slides) and profile photo (`am_pp.png`)
+- `files/` — PDFs (slides) and profile photo (`am_pp.png`)
 
 ## Content conventions
 
@@ -54,9 +54,7 @@ Serves at `http://localhost:4000`. Requires Ruby, Bundler, and the
   `badge-under-review`, `badge-preprint`.
 - News items live in `_data/news.yml` as `{date, text}` pairs. Text
   supports markdown (links, *emphasis*). Add new items at the top.
-- Files referenced in `index.md` (slides, CV) must be placed in `files/`.
-- Update the CV date note in the papers section header when a new CV is
-  uploaded.
+- Files referenced in `index.md` (slides) must be placed in `files/`.
 
 ## Completed work
 
